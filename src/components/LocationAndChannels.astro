@@ -121,9 +121,16 @@ import { BUSINESS_INFO } from '../data/business';
 
           <ul class="apps-list">
             {BUSINESS_INFO.deliveryPlatforms.map((app) => (
-              <li class="app-badge-row">
-                <strong>{app.name}</strong>
-                <span>{app.note}</span>
+              <li>
+                <a
+                  href={app.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="app-badge-row"
+                >
+                  <strong>{app.name}</strong>
+                  <span>{app.note}</span>
+                </a>
               </li>
             ))}
           </ul>
@@ -363,6 +370,13 @@ import { BUSINESS_INFO } from '../data/business';
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+    height: 100%;
+    text-decoration: none;
+    transition: border-color 160ms ease;
+  }
+
+  .app-badge-row:hover {
+    border-color: var(--amber-bright);
   }
 
   .app-badge-row strong {

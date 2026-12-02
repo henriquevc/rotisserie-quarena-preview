@@ -37,16 +37,19 @@ export const BUSINESS_INFO = {
     {
       id: 'ifood',
       name: 'iFood',
+      url: 'https://www.ifood.com.br/busca?q=Rotisserie%20Quarena',
       note: 'Busque por "Rotisserie Quarena" no app para entrega imediata',
     },
     {
       id: '99food',
       name: '99 Food',
+      url: 'https://99app.com/99food/',
       note: 'Disponível na região da Vila Zelina e Vila Prudente',
     },
     {
       id: 'keeta',
       name: 'Keeta',
+      url: 'https://www.keeta-global.com/',
       note: 'Pratos prontos, massas e porções pelo aplicativo',
     },
   ],

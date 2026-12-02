@@ -1,7 +1,6 @@
 ---
 import Icon from './Icon.astro';
 import { BUSINESS_INFO } from '../data/business';
-import { MENU_ITEMS } from '../data/menu';
 
 const quickBoardItems = [
   {
@@ -98,20 +97,22 @@ const quickBoardItems = [
         </div>
       </div>
 
-      <dl class="heritage-facts">
-        <div class="fact-cell">
-          <dt>{MENU_ITEMS.length} itens no balcão</dt>
-          <dd>Preços transparentes por quilo, unidade e pacotes de ceia.</dd>
+      <div class="hero-delivery-strip" aria-label="Peça também pelos aplicativos de delivery">
+        <span class="hero-delivery-label">Peça também pelos aplicativos</span>
+        <div class="hero-delivery-links">
+          {BUSINESS_INFO.deliveryPlatforms.map((app) => (
+            <a
+              href={app.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hero-delivery-link"
+            >
+              <span>{app.name}</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+          ))}
         </div>
-        <div class="fact-cell">
-          <dt>Raiz Lituana Viva</dt>
-          <dd>Virtiniai, Kugelis, Krupnikas, Eisbein, Agurkas e Krienai.</dd>
-        </div>
-        <div class="fact-cell">
-          <dt>Parceria Di Cunto</dt>
-          <dd>Trança Santa Rosália, massas tradicionais e doces clássicos.</dd>
-        </div>
-      </dl>
+      </div>
     </div>
 
     <!-- Right Plate: Interactive Cellar Quick-Order Board (42%) -->
@@ -277,27 +278,47 @@ const quickBoardItems = [
     color: var(--crimson-wax);
   }
 
-  .heritage-facts {
-    margin: 0;
+  .hero-delivery-strip {
     padding-top: 1.15rem;
     border-top: 1px solid var(--linen-line);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
   }
 
-  .fact-cell dt {
+  .hero-delivery-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  .hero-delivery-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .hero-delivery-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.68rem 0.9rem;
+    border-radius: 5px;
+    border: 1px solid rgba(23, 49, 39, 0.28);
+    background-color: var(--linen-warm);
+    color: var(--pine-field);
+    text-decoration: none;
     font-family: var(--font-display);
     font-size: 1.02rem;
     font-weight: 700;
-    color: var(--pine-field);
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
   }
 
-  .fact-cell dd {
-    margin: 0.25rem 0 0;
-    font-size: 0.86rem;
-    line-height: 1.38;
-    color: var(--ink-secondary);
+  .hero-delivery-link:hover {
+    background-color: var(--pine-field);
+    border-color: var(--pine-field);
+    color: var(--linen-sheet);
   }
 
   /* Right Plate: Cellar Quick Board */
@@ -470,9 +491,9 @@ const quickBoardItems = [
       padding-block: 1.1rem 1.8rem;
     }
 
-    .heritage-facts {
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
+    .hero-delivery-links {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
     }
 
     .season-jump {
