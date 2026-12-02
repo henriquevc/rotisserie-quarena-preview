@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import DeliveryAppIcon from './DeliveryAppIcon.astro';
 import { BUSINESS_INFO } from '../data/business';
 ---
 
@@ -128,7 +129,10 @@ import { BUSINESS_INFO } from '../data/business';
                   rel="noopener noreferrer"
                   class="app-badge-row"
                 >
-                  <strong>{app.name}</strong>
+                  <div class="app-badge-head">
+                    <DeliveryAppIcon appId={app.id} size={26} />
+                    <strong>{app.name}</strong>
+                  </div>
                   <span>{app.note}</span>
                 </a>
               </li>
@@ -377,6 +381,12 @@ import { BUSINESS_INFO } from '../data/business';
 
   .app-badge-row:hover {
     border-color: var(--amber-bright);
+  }
+
+  .app-badge-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   .app-badge-row strong {

@@ -1,0 +1,126 @@
+---
+export interface Props {
+  appId: 'ifood' | '99food' | 'keeta';
+  size?: number;
+}
+
+const { appId, size = 28 } = Astro.props;
+---
+
+{appId === 'ifood' && (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 36 36"
+    aria-hidden="true"
+    class="delivery-app-svg"
+  >
+    <rect width="36" height="36" rx="8" fill="#EA1D2C" />
+    <text
+      x="18"
+      y="19"
+      text-anchor="middle"
+      fill="#FFFFFF"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-weight="800"
+      font-style="italic"
+      font-size="11.5"
+      letter-spacing="-0.4"
+    >
+      iFood
+    </text>
+    <path
+      d="M10.5 23.2 C14.5 26.8, 21.5 26.8, 25.5 23.2"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    <path
+      d="M23.2 22.8 L26 23.1 L24.9 25.7"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+)}
+
+{appId === '99food' && (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 36 36"
+    aria-hidden="true"
+    class="delivery-app-svg"
+  >
+    <rect width="36" height="36" rx="8" fill="#FFCA00" />
+    <text
+      x="18"
+      y="20.5"
+      text-anchor="middle"
+      fill="#141414"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-weight="900"
+      font-size="15.5"
+      letter-spacing="-0.8"
+    >
+      99
+    </text>
+    <text
+      x="18"
+      y="29.5"
+      text-anchor="middle"
+      fill="#141414"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-weight="800"
+      font-size="7.5"
+      letter-spacing="0.2"
+    >
+      food
+    </text>
+  </svg>
+)}
+
+{appId === 'keeta' && (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 36 36"
+    aria-hidden="true"
+    class="delivery-app-svg"
+  >
+    <rect width="36" height="36" rx="8" fill="#FFD100" />
+    <path d="M0 26.5 Q18 33 36 26.5 L36 36 L0 36 Z" fill="#00C49A" />
+    <text
+      x="18"
+      y="20.5"
+      text-anchor="middle"
+      fill="#141414"
+      font-family="system-ui, -apple-system, sans-serif"
+      font-weight="900"
+      font-size="11"
+      letter-spacing="-0.4"
+    >
+      keeta
+    </text>
+    <path
+      d="M12.5 23.8 C15.8 26.2, 20.2 26.2, 23.5 23.8"
+      fill="none"
+      stroke="#141414"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+  </svg>
+)}
+
+<style>
+  .delivery-app-svg {
+    display: block;
+    flex-shrink: 0;
+  }
+</style>
