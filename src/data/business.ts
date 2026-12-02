@@ -43,13 +43,13 @@ export const BUSINESS_INFO = {
     {
       id: '99food',
       name: '99 Food',
-      url: 'https://99app.com/99food/',
+      url: 'https://oia.99app.com/dlp9/8JbHxE?share_media=WHATSAPP',
       note: 'Disponível na região da Vila Zelina e Vila Prudente',
     },
     {
       id: 'keeta',
       name: 'Keeta',
-      url: 'https://www.keeta-global.com/',
+      url: 'https://url-eu.mykeeta.com/MmFnurCz',
       note: 'Pratos prontos, massas e porções pelo aplicativo',
     },
   ],
