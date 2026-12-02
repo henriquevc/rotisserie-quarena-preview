@@ -1,0 +1,354 @@
+---
+import Icon from './Icon.astro';
+import { BUSINESS_INFO } from '../data/business';
+import { MENU_ITEMS } from '../data/menu';
+
+const feasts = MENU_ITEMS.filter((item) => item.categoryId === 'ceias-prontas');
+---
+
+<section class="feasts-section" id="ceias" aria-labelledby="feasts-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-group">
+        <h2 id="feasts-heading">Ceias Prontas para Natal e Ano Novo</h2>
+        <p class="section-desc">
+          Três combinações completas preparadas pela nossa cozinha, cada uma servindo de <strong>4 a 6 pessoas</strong>. Escolha os sabores de massa e molho abaixo e inclua direto na sua Lista de Encomenda.
+        </p>
+      </div>
+
+      <div class="deadline-stamp tabular">
+        <div class="deadline-item">
+          <span>Natal até</span>
+          <strong>{BUSINESS_INFO.holidaySeason.christmasDeadline}</strong>
+        </div>
+        <div class="deadline-divider" aria-hidden="true"></div>
+        <div class="deadline-item">
+          <span>Ano Novo até</span>
+          <strong>{BUSINESS_INFO.holidaySeason.newYearDeadline}</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="feasts-sheets">
+      {feasts.map((feast) => (
+        <article class="label-frame feast-sheet" data-feast-card={feast.id}>
+          <div class="feast-top">
+            <div class="feast-header-row">
+              <h3>{feast.name}</h3>
+              <div class="feast-price-block tabular">
+                <strong>R$ {feast.basePrice.toFixed(2).replace('.', ',')}</strong>
+                <span>{feast.serves}</span>
+              </div>
+            </div>
+
+            <p class="feast-summary">{feast.description}</p>
+
+            <ul class="feast-includes">
+              {feast.includes?.map((line) => (
+                <li>
+                  <Icon name="check" size={16} class="include-icon" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <form class="feast-config" data-feast-form={feast.id}>
+            {feast.choices?.map((choice) => (
+              <label class="choice-field">
+                <span>{choice.label}</span>
+                <select name={choice.id} required>
+                  {choice.options.map((opt) => (
+                    <option value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </label>
+            ))}
+
+            <button type="submit" class="feast-submit-btn">
+              <Icon name="plus" size={18} />
+              <span data-feast-btn-text>Incluir {feast.name} na Encomenda</span>
+            </button>
+          </form>
+        </article>
+      ))}
+    </div>
+
+    <div class="feasts-more-bar">
+      <p>
+        Prefere montar sua ceia prato por prato? Confira também os <strong>23 pratos avulsos do Cardápio de Festas 2026/2027</strong> (Peru, Chester, Tender, Bacalhoada, Pernil de Cordeiro, Rabanada e Arrozes).
+      </p>
+      <a href="#cat-cardapio-festas" class="feasts-more-link" data-jump-category="cardapio-festas">
+        <span>Ver Cardápio de Festas completo</span>
+        <Icon name="arrow-right" size={17} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .feasts-section {
+    background-color: var(--linen-warm);
+    color: var(--ink-charcoal);
+    padding-block: 3.5rem;
+    border-bottom: 1px solid var(--linen-line);
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-title-group h2 {
+    font-size: clamp(1.85rem, 3vw, 2.55rem);
+    color: var(--pine-field);
+  }
+
+  .section-desc {
+    margin-top: 0.65rem;
+    font-size: 1.04rem;
+    color: var(--ink-secondary);
+  }
+
+  .deadline-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.15rem;
+    border-radius: 6px;
+    background-color: var(--crimson-wax);
+    color: var(--linen-sheet);
+    border: 1px solid rgba(28, 25, 21, 0.2);
+  }
+
+  .deadline-item {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .deadline-item span {
+    font-size: 0.78rem;
+    opacity: 0.9;
+  }
+
+  .deadline-item strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+  }
+
+  .deadline-divider {
+    width: 1px;
+    height: 2rem;
+    background-color: rgba(246, 241, 230, 0.35);
+  }
+
+  .feasts-sheets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+    align-items: stretch;
+  }
+
+  .feast-sheet {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    transition: background-color 220ms var(--ease-out-expo), color 220ms var(--ease-out-expo);
+  }
+
+  .feast-sheet[data-selected="true"] {
+    background-color: var(--pine-field);
+    color: var(--linen-sheet);
+    box-shadow:
+      inset 0 0 0 5px var(--pine-field),
+      inset 0 0 0 6px rgba(246, 241, 230, 0.28),
+      var(--shadow-plate);
+  }
+
+  .feast-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--linen-line);
+  }
+
+  .feast-sheet[data-selected="true"] .feast-header-row {
+    border-bottom-color: var(--pine-line);
+  }
+
+  .feast-header-row h3 {
+    font-size: 1.5rem;
+    color: var(--pine-field);
+  }
+
+  .feast-sheet[data-selected="true"] .feast-header-row h3 {
+    color: var(--linen-sheet);
+  }
+
+  .feast-price-block {
+    text-align: right;
+    line-height: 1.15;
+  }
+
+  .feast-price-block strong {
+    display: block;
+    font-size: 1.38rem;
+    color: var(--crimson-wax);
+  }
+
+  .feast-sheet[data-selected="true"] .feast-price-block strong {
+    color: var(--amber-bright);
+  }
+
+  .feast-price-block span {
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+  }
+
+  .feast-sheet[data-selected="true"] .feast-price-block span {
+    color: var(--pine-muted);
+  }
+
+  .feast-summary {
+    margin-top: 0.8rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .feast-sheet[data-selected="true"] .feast-summary {
+    color: var(--pine-muted);
+  }
+
+  .feast-includes {
+    list-style: none;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.92rem;
+  }
+
+  .feast-includes li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .include-icon {
+    color: var(--crimson-wax);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .feast-sheet[data-selected="true"] .include-icon {
+    color: var(--amber-bright);
+  }
+
+  .feast-config {
+    padding-top: 1rem;
+    border-top: 1px solid var(--linen-line);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .feast-sheet[data-selected="true"] .feast-config {
+    border-top-color: var(--pine-line);
+  }
+
+  .choice-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  .feast-sheet[data-selected="true"] .choice-field {
+    color: var(--pine-muted);
+  }
+
+  .choice-field select {
+    padding: 0.5rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid rgba(28, 25, 21, 0.3);
+    background-color: var(--linen-sheet);
+    color: var(--ink-charcoal);
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  .feast-submit-btn {
+    margin-top: 0.3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.78rem 1rem;
+    border-radius: 5px;
+    border: 1px solid var(--crimson-wax);
+    background-color: var(--crimson-wax);
+    color: var(--linen-sheet);
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: background-color 160ms ease;
+  }
+
+  .feast-submit-btn:hover {
+    background-color: var(--crimson-deep);
+  }
+
+  .feast-sheet[data-selected="true"] .feast-submit-btn {
+    background-color: var(--amber-fillet);
+    border-color: var(--amber-bright);
+    color: var(--ink-charcoal);
+  }
+
+  .feasts-more-bar {
+    margin-top: 1.5rem;
+    padding: 1.1rem 1.35rem;
+    border-radius: 6px;
+    background-color: var(--linen-sheet);
+    border: 1px solid var(--linen-line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .feasts-more-bar p {
+    font-size: 0.96rem;
+    color: var(--ink-secondary);
+  }
+
+  .feasts-more-bar strong {
+    color: var(--ink-charcoal);
+  }
+
+  .feasts-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    color: var(--crimson-wax);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1024px) {
+    .feasts-sheets {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

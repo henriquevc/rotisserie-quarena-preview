@@ -1,0 +1,305 @@
+---
+import Icon from './Icon.astro';
+import { MENU_ITEMS } from '../data/menu';
+
+const lithuanianItems = MENU_ITEMS.filter((item) => item.categoryId === 'comidas-tipicas');
+---
+
+<section class="lithuanian-section" id="heranca-lituana" aria-labelledby="lithuanian-heading">
+  <!-- Authored geometric Baltic woven border (Juosta motif) -->
+  <div class="juosta-band" aria-hidden="true"></div>
+
+  <div class="container lithuanian-layout">
+    <div class="lithuanian-story">
+      <h2 id="lithuanian-heading">
+        A culinária lituana que faz da Vila Zelina um lugar único em São Paulo
+      </h2>
+
+      <p class="story-lead">
+        Fundada no coração da imigração do Leste Europeu na Zona Leste, a Rotisserie Quarena mantém vivas há mais de três décadas receitas difíceis de encontrar fora das cozinhas de família lituana.
+      </p>
+
+      <p class="story-body">
+        Do <strong>Virtiniai</strong> fechado um a um (agora também na edição especial de <em>Bacalhau e Camarão com Catupiry</em>) ao <strong>Kugelis</strong> assado com bacon, às conservas ácidas (<strong>Agurkas</strong>, <strong>Kopustas</strong>, <strong>Krienai</strong>, <strong>Silke</strong>) e ao tradicional licor de mel e especiarias <strong>Krupnikas</strong>, tudo sai artesanalmente do nosso balcão para a sua mesa.
+      </p>
+
+      <div class="bottle-callout">
+        <div class="bottle-seal">
+          <Icon name="baltic-star" size={26} />
+        </div>
+        <div>
+          <strong>Krupnikas da Casa · 500 ml ou 1 Litro</strong>
+          <p>Licor lituano de mel e especiarias preparado segundo a tradição do bairro — excelente para presentear ou brindar nas festas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cellar-shelf" aria-label="Despensa de especialidades lituanas e do Leste Europeu">
+      <div class="shelf-header">
+        <h3>Despensa do Leste Europeu</h3>
+        <span class="tabular">{lithuanianItems.length} receitas autênticas</span>
+      </div>
+
+      <ul class="shelf-list">
+        {lithuanianItems.map((item) => (
+          <li class="shelf-row" data-heritage-row={item.id}>
+            <div class="shelf-main">
+              <div class="shelf-title-line">
+                <strong>{item.name}</strong>
+                {item.isNew && <span class="new-badge">Novidade</span>}
+              </div>
+              {item.description && <p class="shelf-desc">{item.description}</p>}
+            </div>
+
+            <div class="shelf-right">
+              <span class="shelf-price tabular">
+                {item.variants
+                  ? `R$ ${item.variants[0].price},00 / R$ ${item.variants[1].price},00`
+                  : `R$ ${item.basePrice.toFixed(2).replace('.', ',')} / ${item.unitLabel}`}
+              </span>
+
+              <a
+                href={`#item-${item.id}`}
+                class="shelf-pick-link"
+                data-focus-menu-item={item.id}
+              >
+                <span>Selecionar</span>
+                <Icon name="arrow-right" size={14} />
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lithuanian-section {
+    background-color: var(--pine-field);
+    color: var(--linen-sheet);
+    padding-bottom: 3.75rem;
+    border-bottom: 2px solid var(--amber-fillet);
+  }
+
+  .juosta-band {
+    height: 14px;
+    width: 100%;
+    margin-bottom: 3.25rem;
+    background-color: var(--pine-deep);
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        var(--amber-fillet) 0 12px,
+        transparent 12px 20px,
+        var(--crimson-wax) 20px 32px,
+        transparent 32px 40px
+      );
+    border-bottom: 1px solid rgba(246, 241, 230, 0.22);
+  }
+
+  .lithuanian-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .lithuanian-story {
+    position: sticky;
+    top: 5.75rem;
+  }
+
+  .lithuanian-story h2 {
+    font-size: clamp(1.85rem, 2.9vw, 2.5rem);
+    color: var(--linen-sheet);
+  }
+
+  .story-lead {
+    margin-top: 1.1rem;
+    font-size: 1.08rem;
+    color: var(--pine-muted);
+    line-height: 1.58;
+  }
+
+  .story-body {
+    margin-top: 0.95rem;
+    font-size: 0.98rem;
+    color: var(--pine-muted);
+    line-height: 1.6;
+  }
+
+  .story-body strong {
+    color: var(--linen-sheet);
+  }
+
+  .bottle-callout {
+    margin-top: 1.65rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: 6px;
+    background-color: var(--pine-deep);
+    border: 1px solid rgba(201, 131, 43, 0.5);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.95rem;
+    align-items: start;
+  }
+
+  .bottle-seal {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: rgba(201, 131, 43, 0.16);
+    border: 1px solid var(--amber-fillet);
+    color: var(--amber-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bottle-callout strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    color: var(--amber-bright);
+  }
+
+  .bottle-callout p {
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--pine-muted);
+    line-height: 1.45;
+  }
+
+  .cellar-shelf {
+    background-color: var(--pine-deep);
+    border: 1.5px solid rgba(201, 131, 43, 0.45);
+    border-radius: 6px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-plate);
+  }
+
+  .shelf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--pine-line);
+  }
+
+  .shelf-header h3 {
+    font-size: 1.38rem;
+    color: var(--amber-bright);
+  }
+
+  .shelf-header span {
+    font-size: 0.85rem;
+    color: var(--pine-muted);
+  }
+
+  .shelf-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shelf-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid rgba(246, 241, 230, 0.12);
+  }
+
+  .shelf-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0.15rem;
+  }
+
+  .shelf-title-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .shelf-title-line strong {
+    font-size: 1.02rem;
+    color: var(--linen-sheet);
+  }
+
+  .new-badge {
+    display: inline-block;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    background-color: var(--crimson-wax);
+    color: var(--linen-sheet);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .shelf-desc {
+    margin-top: 0.22rem;
+    font-size: 0.85rem;
+    color: var(--pine-muted);
+    line-height: 1.38;
+  }
+
+  .shelf-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+  }
+
+  .shelf-price {
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--amber-bright);
+    white-space: nowrap;
+  }
+
+  .shelf-pick-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--linen-sheet);
+    text-decoration: none;
+    padding: 0.26rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid rgba(246, 241, 230, 0.28);
+  }
+
+  .shelf-pick-link:hover {
+    background-color: rgba(246, 241, 230, 0.12);
+  }
+
+  @media (max-width: 960px) {
+    .lithuanian-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lithuanian-story {
+      position: static;
+    }
+  }
+
+  @media (max-width: 580px) {
+    .shelf-row {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+
+    .shelf-right {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>

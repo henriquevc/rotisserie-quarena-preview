@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import HeroShowcase from '../components/HeroShowcase.astro';
+import HolidayFeastsSection from '../components/HolidayFeastsSection.astro';
+import LithuanianHeritageSection from '../components/LithuanianHeritageSection.astro';
+import InteractiveMenu from '../components/InteractiveMenu.astro';
+import LocationAndChannels from '../components/LocationAndChannels.astro';
+import Footer from '../components/Footer.astro';
+import OrderDrawer from '../components/OrderDrawer.astro';
+---
+
+<BaseLayout>
+  <Header />
+  <main id="conteudo-principal">
+    <HeroShowcase />
+    <HolidayFeastsSection />
+    <LithuanianHeritageSection />
+    <InteractiveMenu />
+    <LocationAndChannels />
+  </main>
+  <Footer />
+  <OrderDrawer />
+</BaseLayout>
+
+<script>
+  import '../scripts/order-builder.ts';
+</script>

@@ -1,0 +1,391 @@
+---
+import Icon from './Icon.astro';
+import { BUSINESS_INFO } from '../data/business';
+---
+
+<section class="location-section" id="visite" aria-labelledby="location-heading">
+  <div class="container">
+    <h2 id="location-heading" class="location-heading">
+      Visite o nosso balcão na Vila Zelina ou peça pelos canais oficiais
+    </h2>
+
+    <div class="location-grid">
+      <!-- Address & Schedule Sheet -->
+      <div class="label-frame store-sheet">
+        <div class="store-address-block">
+          <h3>Endereço &amp; Como Chegar</h3>
+          <p class="address-line">{BUSINESS_INFO.streetAddress}</p>
+          <p class="address-sub">{BUSINESS_INFO.neighborhood} · {BUSINESS_INFO.cityState} · CEP {BUSINESS_INFO.postalCode}</p>
+
+          <div class="route-actions">
+            <a
+              href={BUSINESS_INFO.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="route-btn route-btn-primary"
+            >
+              <Icon name="map-pin" size={18} />
+              <span>Abrir no Google Maps</span>
+            </a>
+
+            <a
+              href={BUSINESS_INFO.wazeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="route-btn"
+            >
+              <Icon name="arrow-right" size={17} />
+              <span>Ir pelo Waze</span>
+            </a>
+
+            <button
+              type="button"
+              class="route-btn"
+              id="copy-address-btn"
+              data-copy-text={BUSINESS_INFO.fullAddress}
+            >
+              <Icon name="copy" size={16} />
+              <span id="copy-address-label">Copiar endereço</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hours-ledger">
+          <h3>Horário de Funcionamento</h3>
+          <dl class="hours-list tabular">
+            {BUSINESS_INFO.schedule.map((row) => (
+              <div class="hours-row" data-schedule-day={row.dayIndex}>
+                <dt>
+                  <strong>{row.label}</strong>
+                  {row.note && <small>{row.note}</small>}
+                </dt>
+                <dd class={row.open ? 'hours-open' : 'hours-closed'}>
+                  {row.open ? `${row.open} às ${row.close}` : 'Fechado'}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      <!-- Direct Contact & Delivery Apps Column -->
+      <div class="channels-column">
+        <div class="contact-plate">
+          <h3>Encomendas &amp; Atendimento Direto</h3>
+          <p>
+            Para reservar massas, assados de domingo, feijoada de sábado ou Ceias de Fim de Ano, fale direto com a nossa equipe:
+          </p>
+
+          <div class="contact-links">
+            <a
+              href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent('Olá! Gostaria de falar com a Rotisserie Quarena.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-row channel-whatsapp"
+            >
+              <Icon name="whatsapp" size={22} />
+              <div>
+                <strong>WhatsApp · {BUSINESS_INFO.whatsappDisplay}</strong>
+                <span>Atendimento rápido e envio de encomendas</span>
+              </div>
+            </a>
+
+            <a href={BUSINESS_INFO.phoneHref} class="channel-row">
+              <Icon name="phone" size={21} />
+              <div>
+                <strong>Telefone Fixo · {BUSINESS_INFO.phoneDisplay}</strong>
+                <span>Ligue direto para o balcão da loja</span>
+              </div>
+            </a>
+
+            <a
+              href={BUSINESS_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-row"
+            >
+              <Icon name="instagram" size={21} />
+              <div>
+                <strong>Instagram · {BUSINESS_INFO.instagramHandle}</strong>
+                <span>Novidades da semana, fornadas e cardápios sazonais</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="delivery-plate">
+          <h3>Entrega Imediata por Aplicativo</h3>
+          <p>
+            Também estamos presentes nos principais aplicativos de entrega da região — basta buscar por <strong>Rotisserie Quarena</strong>:
+          </p>
+
+          <ul class="apps-list">
+            {BUSINESS_INFO.deliveryPlatforms.map((app) => (
+              <li class="app-badge-row">
+                <strong>{app.name}</strong>
+                <span>{app.note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .location-section {
+    background-color: var(--linen-warm);
+    color: var(--ink-charcoal);
+    padding-block: 3.75rem;
+    border-top: 1px solid var(--linen-line);
+  }
+
+  .location-heading {
+    font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+    color: var(--pine-field);
+    margin-bottom: 2rem;
+    max-width: 28ch;
+  }
+
+  .location-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .store-sheet {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.75rem;
+  }
+
+  .store-address-block h3,
+  .hours-ledger h3 {
+    font-size: 1.32rem;
+    color: var(--pine-field);
+  }
+
+  .address-line {
+    margin-top: 0.65rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink-charcoal);
+  }
+
+  .address-sub {
+    margin-top: 0.2rem;
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+  }
+
+  .route-actions {
+    margin-top: 1.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .route-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.62rem 0.95rem;
+    border-radius: 5px;
+    border: 1px solid rgba(23, 49, 39, 0.3);
+    background-color: var(--linen-sheet);
+    color: var(--pine-field);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .route-btn:hover {
+    background-color: var(--linen-warm);
+  }
+
+  .route-btn-primary {
+    background-color: var(--pine-field);
+    border-color: var(--pine-field);
+    color: var(--linen-sheet);
+  }
+
+  .route-btn-primary:hover {
+    background-color: var(--pine-deep);
+  }
+
+  .hours-ledger {
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--linen-line);
+  }
+
+  .hours-list {
+    margin: 0.85rem 0 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.62rem;
+    border-bottom: 1px solid rgba(28, 25, 21, 0.1);
+  }
+
+  .hours-row:last-child {
+    border-bottom: none;
+  }
+
+  .hours-row dt {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hours-row dt small {
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+  }
+
+  .hours-row dd {
+    margin: 0;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .hours-open {
+    color: var(--pine-field);
+  }
+
+  .hours-closed {
+    color: var(--crimson-wax);
+  }
+
+  .channels-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact-plate,
+  .delivery-plate {
+    background-color: var(--pine-field);
+    color: var(--linen-sheet);
+    border: 1.5px solid rgba(201, 131, 43, 0.45);
+    border-radius: 6px;
+    padding: 1.5rem;
+  }
+
+  .contact-plate h3,
+  .delivery-plate h3 {
+    font-size: 1.3rem;
+    color: var(--amber-bright);
+  }
+
+  .contact-plate p,
+  .delivery-plate p {
+    margin-top: 0.5rem;
+    font-size: 0.94rem;
+    color: var(--pine-muted);
+  }
+
+  .delivery-plate p strong {
+    color: var(--linen-sheet);
+  }
+
+  .contact-links {
+    margin-top: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .channel-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.8rem 0.95rem;
+    border-radius: 5px;
+    background-color: var(--pine-deep);
+    border: 1px solid rgba(246, 241, 230, 0.18);
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .channel-row:hover {
+    border-color: var(--amber-bright);
+  }
+
+  .channel-whatsapp {
+    background-color: var(--crimson-wax);
+    border-color: rgba(246, 241, 230, 0.3);
+  }
+
+  .channel-whatsapp:hover {
+    background-color: var(--crimson-deep);
+  }
+
+  .channel-row strong {
+    display: block;
+    font-size: 0.98rem;
+    color: var(--linen-sheet);
+  }
+
+  .channel-row span {
+    font-size: 0.82rem;
+    color: var(--pine-muted);
+  }
+
+  .channel-whatsapp span {
+    color: var(--linen-sheet);
+    opacity: 0.92;
+  }
+
+  .apps-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+  }
+
+  .app-badge-row {
+    padding: 0.75rem;
+    border-radius: 5px;
+    background-color: var(--pine-deep);
+    border: 1px solid rgba(246, 241, 230, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .app-badge-row strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--linen-sheet);
+  }
+
+  .app-badge-row span {
+    font-size: 0.78rem;
+    color: var(--pine-muted);
+    line-height: 1.32;
+  }
+
+  @media (max-width: 960px) {
+    .location-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .apps-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

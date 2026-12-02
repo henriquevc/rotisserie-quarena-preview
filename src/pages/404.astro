@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { MENU_ITEMS } from '../data/menu';
+
+const baseRaw = import.meta.env.BASE_URL || '/';
+const baseClean = baseRaw.endsWith('/') ? baseRaw.slice(0, -1) : baseRaw;
+const withBase = (path: string) => `${baseClean}${path.startsWith('/') ? path : `/${path}`}`;
+---
+
+<BaseLayout title="Página não encontrada — Rotisserie Quarena">
+  <Header />
+  <main class="not-found-stage">
+    <div class="container">
+      <div class="label-frame not-found-plate">
+        <h1>Esta página não está no nosso balcão</h1>
+        <p>
+          O endereço que você acessou mudou ou não existe mais. Volte ao início para conferir nossas Ceias Prontas, especialidades lituanas e os {MENU_ITEMS.length} pratos do cardápio.
+        </p>
+        <a href={withBase('/')} class="back-home-btn">Voltar para o Cardápio da Quarena</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .not-found-stage {
+    padding-block: 5rem;
+    background-color: var(--linen-sheet);
+  }
+
+  .not-found-plate {
+    max-width: 640px;
+    margin-inline: auto;
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  .not-found-plate h1 {
+    font-size: 2rem;
+    color: var(--pine-field);
+  }
+
+  .not-found-plate p {
+    margin: 0.85rem auto 1.5rem;
+    color: var(--ink-secondary);
+  }
+
+  .back-home-btn {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    border-radius: 5px;
+    background-color: var(--crimson-wax);
+    color: var(--linen-sheet);
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>

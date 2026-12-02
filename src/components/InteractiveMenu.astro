@@ -1,0 +1,898 @@
+---
+import Icon from './Icon.astro';
+import { MENU_CATEGORIES, MENU_ITEMS, type HeritageLine } from '../data/menu';
+
+const lineLabels: Record<HeritageLine, string> = {
+  festas: 'Fim de Ano',
+  lituana: 'Lituana',
+  sabado: 'Sábado & Encomenda',
+  dicunto: 'Di Cunto',
+  balcao: 'Balcão',
+};
+
+function formatPriceBRL(val: number): string {
+  return `R$ ${val.toFixed(2).replace('.', ',')}`;
+}
+---
+
+<section class="menu-section" id="cardapio" aria-labelledby="menu-heading">
+  <div class="container">
+    <div class="menu-intro">
+      <div>
+        <h2 id="menu-heading">Cardápio Completo &amp; Balcão de Encomendas</h2>
+        <p class="menu-sub">
+          Todos os <strong>{MENU_ITEMS.length} pratos reais</strong> da casa organizados com preços por quilo, unidade ou pacote. Pesquise por ingrediente ou selecione os itens para montar sua encomenda pelo WhatsApp.
+        </p>
+      </div>
+
+      <div class="scale-notice">
+        <Icon name="cloche" size={18} />
+        <span>Compras por quilo em passos de <strong>500 g</strong> · valor final confirmado na balança.</span>
+      </div>
+    </div>
+
+    <!-- Sticky Search & Category Filter Toolbar -->
+    <div class="menu-toolbar" role="region" aria-label="Busca e filtro de categorias">
+      <div class="search-row">
+        <div class="search-box">
+          <Icon name="search" size={18} class="search-icon" />
+          <label for="menu-search-input" class="sr-only">Buscar prato ou ingrediente</label>
+          <input
+            id="menu-search-input"
+            type="search"
+            placeholder="Buscar prato ou ingrediente (ex.: virtiniai, lasanha, bacalhau, rabanada, feijoada...)"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="menu-search-clear"
+            class="search-clear-btn"
+            hidden
+            aria-label="Limpar texto da busca"
+          >
+            <Icon name="close" size={16} />
+            <span>Limpar</span>
+          </button>
+        </div>
+
+        <div class="results-counter tabular" id="menu-results-count" aria-live="polite">
+          Exibindo {MENU_ITEMS.length} itens
+        </div>
+      </div>
+
+      <div class="category-tabs" role="tablist" aria-label="Filtrar por categoria">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="cat-tab is-active"
+          data-filter-cat="all"
+        >
+          <span>Todas</span>
+          <small class="tabular">{MENU_ITEMS.length}</small>
+        </button>
+        {MENU_CATEGORIES.map((cat) => {
+          const count = MENU_ITEMS.filter((i) => i.categoryId === cat.id).length;
+          return (
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="cat-tab"
+              data-filter-cat={cat.id}
+            >
+              <span>{cat.shortName}</span>
+              <small class="tabular">{count}</small>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Empty search state -->
+    <div id="menu-empty-state" class="menu-empty-state" hidden>
+      <h3>Nenhum prato encontrado para essa busca</h3>
+      <p>Tente buscar por outro termo (como "nhoque", "lombo", "virtiniai" ou "bacalhau") ou volte a exibir todas as categorias do balcão.</p>
+      <button type="button" id="menu-reset-filters" class="reset-btn">
+        Limpar filtros e mostrar os {MENU_ITEMS.length} pratos
+      </button>
+    </div>
+
+    <!-- Category Ledgers -->
+    <div class="menu-ledgers" id="menu-ledgers">
+      {MENU_CATEGORIES.map((cat) => {
+        const items = MENU_ITEMS.filter((i) => i.categoryId === cat.id);
+        return (
+          <section
+            class="category-ledger"
+            id={`cat-${cat.id}`}
+            data-category-section={cat.id}
+            aria-labelledby={`heading-${cat.id}`}
+          >
+            <div class="ledger-head">
+              <div class="ledger-title-wrap">
+                <h3 id={`heading-${cat.id}`}>{cat.name}</h3>
+                <p>{cat.summary}</p>
+              </div>
+
+              <div class="ledger-meta">
+                <span class="line-seal" data-line={cat.line}>{lineLabels[cat.line]}</span>
+                {cat.note && <span class="ledger-note">{cat.note}</span>}
+              </div>
+            </div>
+
+            <div class="ledger-table">
+              {items.map((item) => {
+                const hasConfig = Boolean(
+                  (item.variants && item.variants.length > 0) ||
+                  (item.choices && item.choices.length > 0)
+                );
+                const minPrice = item.variants
+                  ? Math.min(...item.variants.map((v) => v.price))
+                  : item.basePrice;
+                const maxPrice = item.variants
+                  ? Math.max(...item.variants.map((v) => v.price))
+                  : item.basePrice;
+                const priceDisplay =
+                  minPrice !== maxPrice
+                    ? `${formatPriceBRL(minPrice)} a ${formatPriceBRL(maxPrice)}`
+                    : formatPriceBRL(item.basePrice);
+
+                const searchHaystack = [
+                  item.name,
+                  item.description || '',
+                  ...(item.includes || []),
+                  cat.name,
+                  lineLabels[item.line],
+                  ...(item.variants?.map((v) => v.label) || []),
+                  ...(item.choices?.flatMap((c) => c.options) || []),
+                ]
+                  .join(' ')
+                  .toLowerCase();
+
+                return (
+                  <div
+                    class="dish-row"
+                    id={`item-${item.id}`}
+                    data-dish-row={item.id}
+                    data-dish-cat={item.categoryId}
+                    data-search-text={searchHaystack}
+                  >
+                    <div class="dish-main-line">
+                      <div class="dish-info">
+                        <div class="dish-name-row">
+                          <strong class="dish-name">{item.name}</strong>
+                          {item.isNew && <span class="dish-new-tag">Novidade</span>}
+                          {item.serves && <span class="dish-serves-tag">{item.serves}</span>}
+                          <span class="dish-active-pill tabular" data-dish-selected-badge hidden></span>
+                        </div>
+
+                        {item.description && <p class="dish-desc">{item.description}</p>}
+
+                        {item.variants && (
+                          <div class="dish-variants-hint tabular">
+                            {item.variants.map((v, idx) => (
+                              <span>
+                                {idx > 0 ? ' · ' : ''}
+                                {v.label}: <strong>{formatPriceBRL(v.price)}</strong>
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div class="dish-action-cluster">
+                        <div class="dish-price-col tabular">
+                          <strong class="dish-price">{priceDisplay}</strong>
+                          <span class="dish-unit">/{item.unitLabel}</span>
+                        </div>
+
+                        <div class="dish-controls-col">
+                          {hasConfig ? (
+                            <button
+                              type="button"
+                              class="dish-btn dish-btn-config"
+                              data-toggle-config={item.id}
+                              aria-expanded="false"
+                              aria-controls={`config-${item.id}`}
+                            >
+                              <Icon name="plus" size={15} />
+                              <span>Opções</span>
+                            </button>
+                          ) : (
+                            <div class="direct-control-group" data-direct-controls={item.id}>
+                              <button
+                                type="button"
+                                class="dish-btn"
+                                data-direct-add={item.id}
+                              >
+                                <Icon name="plus" size={15} />
+                                <span>
+                                  {item.pricingMode === 'kg' ? '1 Kg' : 'Incluir'}
+                                </span>
+                              </button>
+
+                              <div class="inline-stepper" data-direct-stepper={item.id} hidden>
+                                <button
+                                  type="button"
+                                  class="step-btn"
+                                  data-step-delta="-1"
+                                  data-step-item={item.id}
+                                  aria-label={`Diminuir quantidade de ${item.name}`}
+                                >
+                                  <Icon name="minus" size={14} />
+                                </button>
+                                <span class="step-qty tabular" data-step-qty={item.id}>1 Kg</span>
+                                <button
+                                  type="button"
+                                  class="step-btn"
+                                  data-step-delta="1"
+                                  data-step-item={item.id}
+                                  aria-label={`Aumentar quantidade de ${item.name}`}
+                                >
+                                  <Icon name="plus" size={14} />
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {hasConfig && (
+                      <form
+                        class="inline-config-panel"
+                        id={`config-${item.id}`}
+                        data-config-form={item.id}
+                        hidden
+                      >
+                        <div class="config-fields-grid">
+                          {item.variants && (
+                            <label class="config-field">
+                              <span>Preparo / Versão</span>
+                              <select name="__variant" required>
+                                {item.variants.map((v) => (
+                                  <option value={v.id}>
+                                    {v.label} — {formatPriceBRL(v.price)}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          )}
+
+                          {item.choices?.map((choice) => (
+                            <label class="config-field">
+                              <span>{choice.label}</span>
+                              <select name={choice.id} required>
+                                {choice.options.map((opt) => (
+                                  <option value={opt}>{opt}</option>
+                                ))}
+                              </select>
+                            </label>
+                          ))}
+
+                          <label class="config-field">
+                            <span>Quantidade</span>
+                            <select name="__qty" required>
+                              {item.pricingMode === 'kg' ? (
+                                <>
+                                  <option value="0.5">500 g (0,5 Kg)</option>
+                                  <option value="1" selected>1,0 Kg</option>
+                                  <option value="1.5">1,5 Kg</option>
+                                  <option value="2">2,0 Kg</option>
+                                  <option value="2.5">2,5 Kg</option>
+                                  <option value="3">3,0 Kg</option>
+                                </>
+                              ) : (
+                                <>
+                                  <option value="1" selected>1 {item.unitLabel}</option>
+                                  <option value="2">2 ({item.unitLabel})</option>
+                                  <option value="3">3 ({item.unitLabel})</option>
+                                  <option value="4">4 ({item.unitLabel})</option>
+                                </>
+                              )}
+                            </select>
+                          </label>
+                        </div>
+
+                        <div class="config-actions">
+                          <button
+                            type="button"
+                            class="config-cancel-btn"
+                            data-cancel-config={item.id}
+                          >
+                            Fechar
+                          </button>
+                          <button type="submit" class="config-confirm-btn">
+                            <Icon name="check" size={16} />
+                            <span>Confirmar e Incluir na Encomenda</span>
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .menu-section {
+    background-color: var(--linen-sheet);
+    color: var(--ink-charcoal);
+    padding-block: 3.75rem 4.5rem;
+  }
+
+  .menu-intro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .menu-intro h2 {
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    color: var(--pine-field);
+  }
+
+  .menu-sub {
+    margin-top: 0.65rem;
+    font-size: 1.02rem;
+    color: var(--ink-secondary);
+  }
+
+  .scale-notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 1rem;
+    border-radius: 5px;
+    background-color: var(--linen-warm);
+    border: 1px solid var(--linen-line);
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+
+  .scale-notice strong {
+    color: var(--ink-charcoal);
+  }
+
+  .menu-toolbar {
+    position: sticky;
+    top: 4.5rem;
+    z-index: 25;
+    background-color: var(--linen-bright);
+    border: 1.5px solid var(--amber-fillet);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 26px -12px rgba(23, 49, 39, 0.22);
+  }
+
+  .search-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .search-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: var(--linen-sheet);
+    border: 1px solid rgba(28, 25, 21, 0.28);
+    border-radius: 5px;
+    padding: 0.55rem 0.85rem;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--pine-field);
+    box-shadow: 0 0 0 2px rgba(23, 49, 39, 0.15);
+  }
+
+  .search-icon {
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+  }
+
+  .search-box input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 0.98rem;
+    color: var(--ink-charcoal);
+    outline: none;
+  }
+
+  .search-box input::placeholder {
+    color: var(--ink-secondary);
+    opacity: 0.85;
+  }
+
+  .search-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 4px;
+    border: 1px solid var(--linen-line);
+    background-color: var(--linen-warm);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .results-counter {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+
+  .category-tabs {
+    margin-top: 0.75rem;
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+  }
+
+  .cat-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.42rem 0.75rem;
+    border-radius: 4px;
+    border: 1px solid rgba(28, 25, 21, 0.22);
+    background-color: var(--linen-sheet);
+    color: var(--ink-charcoal);
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .cat-tab small {
+    font-size: 0.75rem;
+    color: var(--ink-secondary);
+  }
+
+  .cat-tab:hover {
+    background-color: var(--linen-warm);
+  }
+
+  .cat-tab.is-active {
+    background-color: var(--pine-field);
+    border-color: var(--pine-field);
+    color: var(--linen-sheet);
+  }
+
+  .cat-tab.is-active small {
+    color: var(--amber-bright);
+  }
+
+  .menu-empty-state {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    border-radius: 6px;
+    background-color: var(--linen-bright);
+    border: 1.5px solid var(--amber-fillet);
+    margin-bottom: 2rem;
+  }
+
+  .menu-empty-state h3 {
+    font-size: 1.45rem;
+    color: var(--pine-field);
+  }
+
+  .menu-empty-state p {
+    margin: 0.6rem auto 1.25rem;
+    color: var(--ink-secondary);
+  }
+
+  .reset-btn {
+    padding: 0.7rem 1.25rem;
+    border-radius: 5px;
+    border: 1px solid var(--crimson-wax);
+    background-color: var(--crimson-wax);
+    color: var(--linen-sheet);
+    font-weight: 700;
+  }
+
+  .menu-ledgers {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .category-ledger {
+    scroll-margin-top: 11.5rem;
+    background-color: var(--linen-bright);
+    border: 1px solid rgba(28, 25, 21, 0.22);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .ledger-head {
+    background-color: var(--linen-warm);
+    padding: 1.25rem 1.4rem;
+    border-bottom: 1.5px solid var(--amber-fillet);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+  }
+
+  .ledger-title-wrap h3 {
+    font-size: 1.5rem;
+    color: var(--pine-field);
+  }
+
+  .ledger-title-wrap p {
+    margin-top: 0.35rem;
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+  }
+
+  .ledger-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+  }
+
+  .ledger-note {
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    max-width: 42ch;
+    text-align: right;
+  }
+
+  .ledger-table {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background-color: rgba(28, 25, 21, 0.14);
+  }
+
+  .dish-row {
+    scroll-margin-top: 12rem;
+    padding: 0.82rem 1.25rem;
+    background-color: var(--linen-bright);
+    transition: background-color 200ms var(--ease-out-expo), color 200ms var(--ease-out-expo);
+  }
+
+  .dish-row:has(.inline-config-panel:not([hidden])),
+  .dish-row:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Raised discipline: full-block state inversion when item is in the Order List */
+  .dish-row[data-selected="true"] {
+    background-color: var(--pine-field);
+    color: var(--linen-sheet);
+  }
+
+  .dish-main-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+  }
+
+  .dish-info {
+    flex: 1 1 120px;
+    min-width: 0;
+  }
+
+  .dish-action-cluster {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .dish-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .dish-name {
+    font-size: 1.04rem;
+    line-height: 1.3;
+  }
+
+  .dish-new-tag {
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    background-color: var(--crimson-wax);
+    color: var(--linen-sheet);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .dish-serves-tag {
+    padding: 0.14rem 0.52rem;
+    border-radius: 4px;
+    background-color: var(--linen-warm);
+    color: var(--ink-secondary);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .dish-row[data-selected="true"] .dish-serves-tag {
+    background-color: rgba(246, 241, 230, 0.15);
+    color: var(--linen-sheet);
+  }
+
+  .dish-row[data-selected="true"] .dish-seal {
+    border-color: rgba(246, 241, 230, 0.35);
+  }
+
+  .dish-active-pill {
+    padding: 0.16rem 0.58rem;
+    border-radius: 999px;
+    background-color: var(--amber-bright);
+    color: var(--ink-charcoal);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .dish-desc {
+    margin-top: 0.25rem;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    line-height: 1.42;
+  }
+
+  .dish-row[data-selected="true"] .dish-desc {
+    color: var(--pine-muted);
+  }
+
+  .dish-variants-hint {
+    margin-top: 0.3rem;
+    font-size: 0.83rem;
+    color: var(--ink-secondary);
+  }
+
+  .dish-row[data-selected="true"] .dish-variants-hint {
+    color: var(--pine-muted);
+  }
+
+  .dish-price-col {
+    display: flex;
+    align-items: baseline;
+    gap: 0.18rem;
+    white-space: nowrap;
+  }
+
+  .dish-price {
+    display: block;
+    font-size: 1.05rem;
+    color: var(--pine-field);
+  }
+
+  .dish-row[data-selected="true"] .dish-price {
+    color: var(--amber-bright);
+  }
+
+  .dish-unit {
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+  }
+
+  .dish-row[data-selected="true"] .dish-unit {
+    color: var(--pine-muted);
+  }
+
+  .dish-controls-col {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .dish-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.68rem;
+    border-radius: 5px;
+    border: 1px solid var(--pine-field);
+    background-color: var(--linen-sheet);
+    color: var(--pine-field);
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .dish-btn:hover {
+    background-color: var(--pine-field);
+    color: var(--linen-sheet);
+  }
+
+  .dish-row[data-selected="true"] .dish-btn {
+    background-color: var(--amber-fillet);
+    border-color: var(--amber-bright);
+    color: var(--ink-charcoal);
+  }
+
+  .inline-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: var(--linen-sheet);
+    color: var(--ink-charcoal);
+    padding: 0.22rem;
+    border-radius: 5px;
+    border: 1px solid var(--amber-fillet);
+  }
+
+  .inline-stepper[hidden] {
+    display: none;
+  }
+
+  .step-btn {
+    width: 1.9rem;
+    height: 1.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    border: 1px solid rgba(28, 25, 21, 0.22);
+    background-color: var(--linen-warm);
+    color: var(--ink-charcoal);
+  }
+
+  .step-btn:hover {
+    background-color: var(--crimson-wax);
+    color: var(--linen-sheet);
+    border-color: var(--crimson-wax);
+  }
+
+  .step-qty {
+    min-width: 3.7rem;
+    text-align: center;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  /* Inline configuration drawer (non-modal) */
+  .inline-config-panel {
+    margin-top: 0.9rem;
+    padding: 1rem;
+    border-radius: 5px;
+    background-color: var(--linen-warm);
+    color: var(--ink-charcoal);
+    border: 1px solid var(--amber-fillet);
+  }
+
+  .inline-config-panel[hidden] {
+    display: none;
+  }
+
+  .config-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .config-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  .config-field select {
+    padding: 0.5rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid rgba(28, 25, 21, 0.3);
+    background-color: var(--linen-bright);
+    color: var(--ink-charcoal);
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  .config-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.65rem;
+  }
+
+  .config-cancel-btn {
+    padding: 0.5rem 0.9rem;
+    border-radius: 4px;
+    border: 1px solid rgba(28, 25, 21, 0.28);
+    background-color: var(--linen-bright);
+    color: var(--ink-charcoal);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .config-confirm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border: 1px solid var(--crimson-wax);
+    background-color: var(--crimson-wax);
+    color: var(--linen-sheet);
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 960px) {
+    .ledger-table {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 780px) {
+    .menu-section {
+      padding-block: 2.5rem 3rem;
+    }
+
+    .menu-ledgers {
+      gap: 1.5rem;
+    }
+
+    .ledger-head {
+      padding: 0.95rem 1rem;
+    }
+
+    .dish-row {
+      padding: 0.52rem 0.8rem;
+    }
+
+    .dish-name {
+      font-size: 0.94rem;
+      line-height: 1.22;
+    }
+
+    .dish-price {
+      font-size: 0.94rem;
+    }
+
+    .dish-btn {
+      padding: 0.32rem 0.55rem;
+      font-size: 0.78rem;
+    }
+
+    .dish-desc {
+      font-size: 0.8rem;
+      line-height: 1.28;
+    }
+
+    .search-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    .ledger-meta {
+      align-items: flex-start;
+    }
+
+    .ledger-note {
+      text-align: left;
+    }
+  }
+</style>

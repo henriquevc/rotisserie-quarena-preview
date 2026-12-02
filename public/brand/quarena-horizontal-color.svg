@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 256" width="910" height="256" role="img" aria-labelledby="title">
+  <title id="title">Rotisserie Quarena — Uma Delícia</title>
+  <g id="symbol">
+    <path fill="#173127"
+      d="M 45.7 196 A 108 108 0 1 1 210.3 196 L 199.5 187 A 94 94 0 1 0 56.5 187 Z"/>
+    <path fill="#173127"
+      d="M 72 78 A 16 16 0 0 1 90 54 A 20 20 0 0 1 126 54 A 16 16 0 0 1 142 78 L 139.32 88 H 74.68 Z"/>
+    <rect x="74.68" y="84" width="64.64" height="8" rx="4" fill="#C9832B"/>
+    <path fill="#173127" fill-rule="evenodd"
+      d="M 78 98 H 134 C 138 106 140 112 140 118 L 164 128 L 140 138
+         L 124 138 C 118 154 118 172 128 188
+         H 68 C 62 162 66 130 78 98 Z
+         M 116 112 A 6 6 0 1 0 116.01 112 Z"/>
+    <path fill="#9E2424"
+      d="M 124 136 L 140 138 A 12 12 0 0 1 122 150 Z"/>
+    <circle cx="164" cy="144" r="7.5" fill="#C9832B"/>
+    <path fill="#C9832B"
+      d="M 132 182 A 32 28 0 0 1 196 182 Z"/>
+    <rect x="126" y="188" width="76" height="8" rx="4" fill="#173127"/>
+    <rect x="44" y="206" width="168" height="24" rx="12" fill="#9E2424"/>
+  </g>
+  <g id="wordmark">
+    <rect x="276" y="52" width="610.0" height="8" rx="4" fill="#C9832B"/>
+    <path fill="#173127" fill-rule="evenodd" d="M 322 78 A 46 46 0 1 1 321.99 78 Z M 322 96 A 28 28 0 1 0 322.01 96 Z"/>
+    <path fill="#173127" d="M 334 138 L 348 124 L 374 150 L 360 164 Z"/>
+    <path fill="#173127" d="M 386 80 H 404 V 132 A 18 18 0 0 0 440 132 V 80 H 458 V 132 A 36 36 0 0 1 386 132 Z"/>
+    <path fill="#173127" fill-rule="evenodd" d="M 502 80 H 522 L 552 168 H 533 L 526 147 H 498 L 491 168 H 472 Z M 512 104 L 521 131 H 503 Z"/>
+    <path fill="#173127" fill-rule="evenodd" d="M 564 80 H 604 A 26 26 0 0 1 615 130 L 636.94 168 H 616.94 L 596.16 132 H 582 V 168 H 564 Z M 582 96 V 116 H 602 A 10 10 0 0 0 602 96 Z"/>
+    <path fill="#173127" d="M 652 80 H 712 V 96 H 670 V 116 H 704 V 131 H 670 V 152 H 714 V 168 H 652 Z"/>
+    <path fill="#173127" d="M 728 80 H 746 L 776 131.96 V 80 H 794 V 168 H 776 L 746 116.04 V 168 H 728 Z"/>
+    <path fill="#173127" fill-rule="evenodd" d="M 836.0 80 H 856.0 L 886.0 168 H 867.0 L 860.0 147 H 832.0 L 825.0 168 H 806.0 Z M 846.0 104 L 855.0 131 H 837.0 Z"/>
+    <rect x="276" y="188" width="281.0" height="8" rx="4" fill="#C9832B"/>
+    <polygon points="581.0,179 592.0,192 581.0,205 570.0,192" fill="#9E2424"/>
+    <rect x="605.0" y="188" width="281.0" height="8" rx="4" fill="#C9832B"/>
+  </g>
+</svg>

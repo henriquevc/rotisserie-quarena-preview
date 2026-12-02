@@ -1,0 +1,77 @@
+---
+import { BUSINESS_INFO } from '../data/business';
+
+const baseRaw = import.meta.env.BASE_URL || '/';
+const baseClean = baseRaw.endsWith('/') ? baseRaw.slice(0, -1) : baseRaw;
+const withBase = (path: string) => `${baseClean}${path.startsWith('/') ? path : `/${path}`}`;
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img
+        src={withBase('/brand/quarena-horizontal-on-dark.svg')}
+        alt="Rotisserie Quarena — Uma Delícia"
+        width="210"
+        height="59"
+      />
+      <p>
+        {BUSINESS_INFO.yearsText} · Massas artesanais, assados, salgadinhos, produtos Di Cunto e especialidades lituanas feitas com carinho.
+      </p>
+    </div>
+
+    <div class="footer-meta tabular">
+      <p><strong>{BUSINESS_INFO.legalName}</strong> · "{BUSINESS_INFO.motto}"</p>
+      <p>{BUSINESS_INFO.fullAddress}</p>
+      <p>
+        Tel.: <a href={BUSINESS_INFO.phoneHref}>{BUSINESS_INFO.phoneDisplay}</a> ·
+        WhatsApp: <a href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}`} target="_blank" rel="noopener noreferrer">{BUSINESS_INFO.whatsappDisplay}</a> ·
+        E-mail: <a href={`mailto:${BUSINESS_INFO.emailPrimary}`}>{BUSINESS_INFO.emailPrimary}</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--pine-deep);
+    color: var(--pine-muted);
+    border-top: 2px solid var(--amber-fillet);
+    padding-block: 2.5rem 5.5rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.75rem;
+  }
+
+  .footer-brand p {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    max-width: 46ch;
+    color: var(--pine-muted);
+  }
+
+  .footer-meta {
+    font-size: 0.86rem;
+    line-height: 1.65;
+    text-align: right;
+  }
+
+  .footer-meta strong {
+    color: var(--linen-sheet);
+  }
+
+  .footer-meta a {
+    color: var(--linen-sheet);
+  }
+
+  @media (max-width: 780px) {
+    .footer-meta {
+      text-align: left;
+    }
+  }
+</style>

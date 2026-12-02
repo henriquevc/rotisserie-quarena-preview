@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:41:00Z",
+  "title": "Design System: Rotisserie Quarena",
+  "extensions": {
+    "colorMeta": {
+      "crimson-wax": {
+        "role": "primary",
+        "displayName": "Crimson Wax",
+        "canonical": "#9e2424",
+        "tonalRamp": [
+          "oklch(18% 0.055 27)",
+          "oklch(28% 0.105 27)",
+          "oklch(39% 0.145 27)",
+          "oklch(46% 0.162 27)",
+          "oklch(58% 0.148 27)",
+          "oklch(71% 0.105 27)",
+          "oklch(84% 0.058 27)",
+          "oklch(94% 0.022 27)"
+        ]
+      },
+      "crimson-deep": {
+        "role": "primary",
+        "displayName": "Deep Sealing Wax",
+        "canonical": "#7f1b1b",
+        "tonalRamp": [
+          "oklch(16% 0.050 27)",
+          "oklch(26% 0.098 27)",
+          "oklch(38% 0.142 27)",
+          "oklch(48% 0.150 27)",
+          "oklch(60% 0.132 27)",
+          "oklch(73% 0.092 27)",
+          "oklch(85% 0.050 27)",
+          "oklch(95% 0.018 27)"
+        ]
+      },
+      "pine-field": {
+        "role": "secondary",
+        "displayName": "Baltic Pine Field",
+        "canonical": "#173127",
+        "tonalRamp": [
+          "oklch(17% 0.032 160)",
+          "oklch(27% 0.048 160)",
+          "oklch(38% 0.058 160)",
+          "oklch(50% 0.062 160)",
+          "oklch(62% 0.055 160)",
+          "oklch(74% 0.040 160)",
+          "oklch(86% 0.024 160)",
+          "oklch(95% 0.010 160)"
+        ]
+      },
+      "pine-deep": {
+        "role": "secondary",
+        "displayName": "Deep Cellar Pine",
+        "canonical": "#10231b",
+        "tonalRamp": [
+          "oklch(15% 0.028 160)",
+          "oklch(23% 0.042 160)",
+          "oklch(35% 0.052 160)",
+          "oklch(47% 0.056 160)",
+          "oklch(59% 0.048 160)",
+          "oklch(72% 0.036 160)",
+          "oklch(85% 0.022 160)",
+          "oklch(94% 0.010 160)"
+        ]
+      },
+      "amber-fillet": {
+        "role": "tertiary",
+        "displayName": "Honey-Amber Fillet",
+        "canonical": "#c9832b",
+        "tonalRamp": [
+          "oklch(19% 0.042 72)",
+          "oklch(31% 0.078 72)",
+          "oklch(44% 0.112 72)",
+          "oklch(56% 0.132 72)",
+          "oklch(66% 0.136 72)",
+          "oklch(77% 0.112 72)",
+          "oklch(87% 0.068 72)",
+          "oklch(95% 0.026 72)"
+        ]
+      },
+      "amber-bright": {
+        "role": "tertiary",
+        "displayName": "Illuminated Honey Amber",
+        "canonical": "#f2be6b",
+        "tonalRamp": [
+          "oklch(20% 0.040 78)",
+          "oklch(33% 0.075 78)",
+          "oklch(46% 0.105 78)",
+          "oklch(59% 0.122 78)",
+          "oklch(71% 0.128 78)",
+          "oklch(82% 0.118 78)",
+          "oklch(90% 0.072 78)",
+          "oklch(96% 0.028 78)"
+        ]
+      },
+      "amber-roasted": {
+        "role": "tertiary",
+        "displayName": "Roasted Amber",
+        "canonical": "#78480b",
+        "tonalRamp": [
+          "oklch(18% 0.040 68)",
+          "oklch(30% 0.075 68)",
+          "oklch(42% 0.102 68)",
+          "oklch(54% 0.115 68)",
+          "oklch(66% 0.108 68)",
+          "oklch(77% 0.082 68)",
+          "oklch(87% 0.048 68)",
+          "oklch(95% 0.020 68)"
+        ]
+      },
+      "pastry-cocoa": {
+        "role": "tertiary",
+        "displayName": "Pastry Cocoa",
+        "canonical": "#592b20",
+        "tonalRamp": [
+          "oklch(17% 0.036 38)",
+          "oklch(28% 0.064 38)",
+          "oklch(39% 0.078 38)",
+          "oklch(51% 0.082 38)",
+          "oklch(63% 0.072 38)",
+          "oklch(75% 0.052 38)",
+          "oklch(86% 0.032 38)",
+          "oklch(95% 0.014 38)"
+        ]
+      },
+      "linen-sheet": {
+        "role": "neutral",
+        "displayName": "Dry Linen Sheet",
+        "canonical": "#f6f1e6",
+        "tonalRamp": [
+          "oklch(19% 0.012 85)",
+          "oklch(31% 0.016 85)",
+          "oklch(44% 0.020 85)",
+          "oklch(57% 0.022 85)",
+          "oklch(70% 0.022 85)",
+          "oklch(82% 0.020 85)",
+          "oklch(91% 0.018 85)",
+          "oklch(96% 0.014 85)"
+        ]
+      },
+      "linen-bright": {
+        "role": "neutral",
+        "displayName": "Bright Label Linen",
+        "canonical": "#f6f1e6",
+        "tonalRamp": [
+          "oklch(19% 0.012 85)",
+          "oklch(31% 0.016 85)",
+          "oklch(44% 0.020 85)",
+          "oklch(57% 0.022 85)",
+          "oklch(70% 0.022 85)",
+          "oklch(82% 0.020 85)",
+          "oklch(91% 0.018 85)",
+          "oklch(96% 0.014 85)"
+        ]
+      },
+      "linen-warm": {
+        "role": "neutral",
+        "displayName": "Warm Parchment Linen",
+        "canonical": "#ede4d2",
+        "tonalRamp": [
+          "oklch(19% 0.015 83)",
+          "oklch(31% 0.021 83)",
+          "oklch(44% 0.026 83)",
+          "oklch(57% 0.030 83)",
+          "oklch(70% 0.030 83)",
+          "oklch(82% 0.028 83)",
+          "oklch(92% 0.024 83)",
+          "oklch(96% 0.015 83)"
+        ]
+      },
+      "ink-charcoal": {
+        "role": "neutral",
+        "displayName": "Warm Charcoal Ink",
+        "canonical": "#1c1915",
+        "tonalRamp": [
+          "oklch(21% 0.010 75)",
+          "oklch(32% 0.012 75)",
+          "oklch(44% 0.014 75)",
+          "oklch(56% 0.014 75)",
+          "oklch(68% 0.012 75)",
+          "oklch(80% 0.010 75)",
+          "oklch(89% 0.008 75)",
+          "oklch(95% 0.006 75)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Tinted Umber Ink",
+        "canonical": "#483d30",
+        "tonalRamp": [
+          "oklch(20% 0.018 72)",
+          "oklch(35% 0.026 72)",
+          "oklch(47% 0.030 72)",
+          "oklch(59% 0.028 72)",
+          "oklch(71% 0.024 72)",
+          "oklch(82% 0.020 72)",
+          "oklch(90% 0.014 72)",
+          "oklch(96% 0.008 72)"
+        ]
+      },
+      "pine-muted": {
+        "role": "neutral",
+        "displayName": "Sage Mist",
+        "canonical": "#d4e2d9",
+        "tonalRamp": [
+          "oklch(18% 0.016 155)",
+          "oklch(30% 0.022 155)",
+          "oklch(43% 0.026 155)",
+          "oklch(56% 0.028 155)",
+          "oklch(69% 0.024 155)",
+          "oklch(81% 0.020 155)",
+          "oklch(90% 0.016 155)",
+          "oklch(96% 0.010 155)"
+        ]
+      },
+      "linen-line": {
+        "role": "neutral",
+        "displayName": "Linen Hairline",
+        "canonical": "rgba(28, 25, 21, 0.18)",
+        "tonalRamp": [
+          "oklch(21% 0.010 75)",
+          "oklch(33% 0.012 75)",
+          "oklch(45% 0.014 75)",
+          "oklch(57% 0.014 75)",
+          "oklch(69% 0.012 75)",
+          "oklch(80% 0.010 75)",
+          "oklch(88% 0.008 75)",
+          "oklch(94% 0.006 75)"
+        ]
+      },
+      "pine-line": {
+        "role": "neutral",
+        "displayName": "Pine Hairline",
+        "canonical": "rgba(246, 241, 230, 0.2)",
+        "tonalRamp": [
+          "oklch(18% 0.024 160)",
+          "oklch(29% 0.032 160)",
+          "oklch(41% 0.036 160)",
+          "oklch(54% 0.034 160)",
+          "oklch(67% 0.028 160)",
+          "oklch(79% 0.022 160)",
+          "oklch(89% 0.016 160)",
+          "oklch(95% 0.010 160)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (Brygada 1918 Bold & Italic)",
+        "purpose": "Hero thesis heading (h1) in Baltic Pine with Crimson Wax true-italic focal emphasis (h1 em)."
+      },
+      "headline": {
+        "displayName": "Headline (Brygada 1918 Bold)",
+        "purpose": "Primary section headings (h2) across Holiday Feasts, Lithuanian Heritage, Full Menu, and Location."
+      },
+      "title": {
+        "displayName": "Title (Brygada 1918 Bold)",
+        "purpose": "Category ledger titles, Holiday Feast card headings, cellar shelf titles, and Order Drawer header."
+      },
+      "body": {
+        "displayName": "Body (Atkinson Hyperlegible Regular)",
+        "purpose": "Intergenerational high-clarity dish descriptions, heritage narrative, and store instructions up to 68ch."
+      },
+      "label": {
+        "displayName": "Label (Atkinson Hyperlegible Bold Uppercase)",
+        "purpose": "Enclosed 4-sided culinary line seals (.line-seal) and compact novelty tags."
+      },
+      "numeric-tabular": {
+        "displayName": "Numeric Tabular (Atkinson Hyperlegible Bold)",
+        "purpose": "BRL prices, 500 g / Kg weight steps, item counters, holiday deadlines, and operating hours."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-plate",
+        "value": "0 14px 34px -12px rgba(9, 21, 16, 0.34)",
+        "purpose": "Ambient pine-tinted elevation beneath framed .label-frame sheets, the hero cellar quick-order board, and the Lithuanian cellar shelf."
+      },
+      {
+        "name": "shadow-drawer",
+        "value": "0 -12px 36px -8px rgba(9, 21, 16, 0.36)",
+        "purpose": "Upward pine-tinted shadow separating the fixed bottom Order Summary Bar from scrolling ledger content."
+      },
+      {
+        "name": "label-double-fillet",
+        "value": "inset 0 0 0 5px #f6f1e6, inset 0 0 0 6px rgba(28, 25, 21, 0.22), 0 14px 34px -12px rgba(9, 21, 16, 0.34)",
+        "purpose": "Compound inset dry-linen paper-and-charcoal inner rule paired with plate shadow on apothecary .label-frame sheets."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Crisp exponential deceleration for full-block selection inversions, CTA transforms, and the Order Drawer slide-over."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms ease",
+        "purpose": "Immediate hover state transitions on category filter tabs and dish buttons."
+      },
+      {
+        "name": "duration-inversion",
+        "value": "220ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Full-surface background and ink polarity flip when an item enters or leaves the Order List."
+      },
+      {
+        "name": "drawer-entrance",
+        "value": "280ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Single authored slide-over entrance animation (translateX(100%) to 0) for the WhatsApp Order Drawer."
+      }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "580px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md-compact", "value": "780px" },
+      { "name": "nav-collapse", "value": "820px" },
+      { "name": "lg-split", "value": "960px" },
+      { "name": "xl-plate", "value": "1024px" },
+      { "name": "status-swap", "value": "1040px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Wax-Seal Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary Crimson Wax CTA used to launch or submit the WhatsApp Order List.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 10h14l-1.4 9.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 10Z\"/><path d=\"M8.5 10 11 4.5\"/><path d=\"M15.5 10 13 4.5\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg><span>Montar Encomenda no Cardápio</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.55rem; background-color: var(--crimson-wax, #9e2424); color: var(--linen-sheet, #f6f1e6); font-family: var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); font-weight: 700; font-size: 1.02rem; padding: 0.85rem 1.35rem; border-radius: 5px; border: 1px solid var(--crimson-wax, #9e2424); cursor: pointer; transition: background-color 180ms ease, transform 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-primary:hover { background-color: var(--crimson-deep, #7f1b1b); border-color: var(--crimson-deep, #7f1b1b); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2.5px solid var(--amber-fillet, #c9832b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Warm-Linen Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action button pairing Warm Parchment Linen with Baltic Pine ink for direct WhatsApp or route links.",
+      "html": "<a href=\"#visite\" class=\"ds-btn-secondary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21\"/><path d=\"M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1\"/></svg><span>WhatsApp (11) 96593-0060</span></a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 0.5rem; background-color: var(--linen-warm, #ede4d2); color: var(--pine-field, #173127); font-family: var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); font-weight: 700; font-size: 0.98rem; text-decoration: none; padding: 0.85rem 1.15rem; border-radius: 5px; border: 1px solid rgba(23, 49, 39, 0.28); transition: background-color 180ms ease; } .ds-btn-secondary:hover { background-color: var(--linen-sheet, #f6f1e6); border-color: var(--pine-field, #173127); } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2.5px solid var(--amber-fillet, #c9832b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Dish Add Button & Tabular Weight Stepper",
+      "kind": "button",
+      "refersTo": "button-dish",
+      "description": "Compact ledger add control alongside the inline 500 g / Kg stepper revealed once an item is selected.",
+      "html": "<div class=\"ds-dish-controls\"><button type=\"button\" class=\"ds-dish-btn\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg><span>1 Kg</span></button><div class=\"ds-inline-stepper\"><button type=\"button\" class=\"ds-step-btn\" aria-label=\"Diminuir quantidade\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg></button><span class=\"ds-step-qty\">1,5 Kg</span><button type=\"button\" class=\"ds-step-btn\" aria-label=\"Aumentar quantidade\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg></button></div></div>",
+      "css": ".ds-dish-controls { display: inline-flex; align-items: center; gap: 0.75rem; font-family: var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); } .ds-dish-btn { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.68rem; border-radius: 5px; border: 1px solid var(--pine-field, #173127); background-color: var(--linen-sheet, #f6f1e6); color: var(--pine-field, #173127); font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-dish-btn:hover { background-color: var(--pine-field, #173127); color: var(--linen-sheet, #f6f1e6); } .ds-dish-btn:focus-visible, .ds-step-btn:focus-visible { outline: 2.5px solid var(--amber-fillet, #c9832b); outline-offset: 3px; } .ds-inline-stepper { display: inline-flex; align-items: center; gap: 0.4rem; background-color: var(--linen-sheet, #f6f1e6); color: var(--ink-charcoal, #1c1915); padding: 0.22rem; border-radius: 5px; border: 1px solid var(--amber-fillet, #c9832b); } .ds-step-btn { width: 1.9rem; height: 1.9rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; border: 1px solid rgba(28, 25, 21, 0.22); background-color: var(--linen-warm, #ede4d2); color: var(--ink-charcoal, #1c1915); cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-step-btn:hover { background-color: var(--crimson-wax, #9e2424); color: var(--linen-sheet, #f6f1e6); border-color: var(--crimson-wax, #9e2424); } .ds-step-qty { min-width: 3.7rem; text-align: center; font-size: 0.86rem; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }"
+    },
+    {
+      "name": "Sticky Cellar Header & Responsive Status Strip",
+      "kind": "nav",
+      "description": "Deep Cellar Pine top bar with section links, Crimson Wax basket trigger, and Baltic Pine mobile live-status strip.",
+      "html": "<header class=\"ds-header-wrap\"><div class=\"ds-header\"><div class=\"ds-header-brand\"><strong>Quarena</strong><small>Vila Zelina · 30+ anos</small></div><nav class=\"ds-header-nav\" aria-label=\"Seções\"><a href=\"#ceias\">Ceias 26/27</a><a href=\"#heranca-lituana\">Tradição Lituana</a><a href=\"#cardapio\">Cardápio (133)</a></nav><div class=\"ds-header-actions\"><span class=\"ds-live-pill\"><span class=\"ds-live-dot\"></span>Aberto na Vila Zelina</span><button type=\"button\" class=\"ds-basket-btn\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 10h14l-1.4 9.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 10Z\"/><path d=\"M8.5 10 11 4.5\"/><path d=\"M15.5 10 13 4.5\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg><span>Encomenda</span><span class=\"ds-basket-count\">2</span></button></div></div><div class=\"ds-mobile-status\"><span class=\"ds-live-dot\"></span><span>Ter–Sex 09h30–19h · Sáb 08h–19h · Dom 08h–15h</span></div></header>",
+      "css": ".ds-header-wrap { background-color: var(--pine-deep, #10231b); color: var(--linen-sheet, #f6f1e6); border-bottom: 1px solid rgba(201, 131, 43, 0.38); border-radius: 6px; overflow: hidden; font-family: var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); } .ds-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.65rem 1.15rem; } .ds-header-brand { display: flex; flex-direction: column; line-height: 1.1; } .ds-header-brand strong { font-family: var(--font-display, 'Brygada 1918', Georgia, serif); font-size: 1.2rem; color: var(--linen-sheet, #f6f1e6); } .ds-header-brand small { font-size: 0.75rem; color: var(--pine-muted, #d4e2d9); } .ds-header-nav { display: flex; align-items: center; gap: 1.15rem; } .ds-header-nav a { text-decoration: none; font-size: 0.92rem; font-weight: 700; color: var(--pine-muted, #d4e2d9); padding: 0.3rem 0.1rem; border-bottom: 2px solid transparent; transition: color 180ms ease, border-color 180ms ease; } .ds-header-nav a:hover { color: var(--linen-sheet, #f6f1e6); border-bottom-color: var(--amber-fillet, #c9832b); } .ds-header-nav a:focus-visible, .ds-basket-btn:focus-visible { outline: 2.5px solid var(--amber-fillet, #c9832b); outline-offset: 3px; } .ds-header-actions { display: flex; align-items: center; gap: 0.7rem; } .ds-live-pill { display: inline-flex; align-items: center; gap: 0.42rem; padding: 0.32rem 0.7rem; border-radius: 999px; border: 1px solid var(--pine-line, rgba(246, 241, 230, 0.2)); background-color: var(--pine-field, #173127); font-size: 0.8rem; color: var(--pine-muted, #d4e2d9); } .ds-live-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background-color: var(--amber-bright, #f2be6b); flex-shrink: 0; } .ds-mobile-status { display: flex; align-items: center; gap: 0.45rem; background-color: var(--pine-field, #173127); border-top: 1px solid rgba(246, 241, 230, 0.14); padding: 0.32rem 1.15rem; font-size: 0.78rem; color: var(--pine-muted, #d4e2d9); } .ds-basket-btn { display: inline-flex; align-items: center; gap: 0.45rem; background-color: var(--crimson-wax, #9e2424); color: var(--linen-sheet, #f6f1e6); border: 1px solid rgba(246, 241, 230, 0.25); border-radius: 5px; padding: 0.48rem 0.85rem; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: background-color 180ms ease; } .ds-basket-btn:hover { background-color: var(--crimson-deep, #7f1b1b); } .ds-basket-count { display: inline-flex; align-items: center; justify-content: center; min-width: 1.4rem; height: 1.4rem; padding-inline: 0.32rem; border-radius: 999px; background-color: var(--linen-sheet, #f6f1e6); color: var(--ink-charcoal, #1c1915); font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }"
+    },
+    {
+      "name": "Category Filter Tabs & Five-Line Culinary Seals",
+      "kind": "chip",
+      "refersTo": "chip-category",
+      "description": "Interactive category filter tabs paired with the five enclosed 4-sided chromatic culinary line stamps.",
+      "html": "<div class=\"ds-chip-showcase\"><div class=\"ds-tabs\" role=\"tablist\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-cat-tab is-active\"><span>Todas</span><small>133</small></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-cat-tab\"><span>Comidas Típicas</span><small>12</small></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-cat-tab\"><span>Massas</span><small>12</small></button></div><div class=\"ds-seals\"><span class=\"ds-line-seal\" data-line=\"festas\">Fim de Ano</span><span class=\"ds-line-seal\" data-line=\"lituana\">Lituana</span><span class=\"ds-line-seal\" data-line=\"sabado\">Sábado &amp; Encomenda</span><span class=\"ds-line-seal\" data-line=\"dicunto\">Di Cunto</span><span class=\"ds-line-seal\" data-line=\"balcao\">Balcão</span></div></div>",
+      "css": ".ds-chip-showcase { display: flex; flex-direction: column; gap: 0.75rem; font-family: var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); } .ds-tabs, .ds-seals { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; } .ds-cat-tab { display: inline-flex; align-items: center; gap: 0.38rem; padding: 0.42rem 0.75rem; border-radius: 4px; border: 1px solid rgba(28, 25, 21, 0.22); background-color: var(--linen-sheet, #f6f1e6); color: var(--ink-charcoal, #1c1915); font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-cat-tab small { font-size: 0.75rem; color: var(--ink-secondary, #483d30); font-variant-numeric: tabular-nums lining-nums; } .ds-cat-tab:hover { background-color: var(--linen-warm, #ede4d2); } .ds-cat-tab.is-active { background-color: var(--pine-field, #173127); border-color: var(--pine-field, #173127); color: var(--linen-sheet, #f6f1e6); } .ds-cat-tab.is-active small { color: var(--amber-bright, #f2be6b); } .ds-cat-tab:focus-visible { outline: 2.5px solid var(--amber-fillet, #c9832b); outline-offset: 3px; } .ds-line-seal { display: inline-flex; align-items: center; padding: 0.22rem 0.62rem; border-radius: 4px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.2; } .ds-line-seal[data-line='festas'] { background-color: var(--crimson-wax, #9e2424); color: var(--linen-sheet, #f6f1e6); border: 1px solid var(--crimson-wax, #9e2424); } .ds-line-seal[data-line='lituana'] { background-color: var(--pine-field, #173127); color: var(--linen-sheet, #f6f1e6); border: 1px solid var(--pine-field, #173127); } .ds-line-seal[data-line='sabado'] { background-color: var(--amber-roasted, #78480b); color: var(--linen-sheet, #f6f1e6); border: 1px solid var(--amber-roasted, #78480b); } .ds-line-seal[data-line='dicunto'] { background-color: var(--pastry-cocoa, #592b20); color: var(--linen-sheet, #f6f1e6); border: 1px solid var(--pastry-cocoa, #592b20); } .ds-line-seal[data-line='balcao'] { background-color: var(--linen-warm, #ede4d2); color: var(--ink-charcoal, #1c1915); border: 1px solid rgba(28, 25, 21, 0.28); }"
+    },
+    {
+      "name": "Menu Search Bar & Configuration Select",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Sticky menu search input with focus-within Baltic Pine halo paired with a Bright Linen filling selector.",
+      "html": "<div class=\"ds-inputs-demo\"><div class=\"ds-search-box\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-search-icon\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7.5\"/><line x1=\"20.5\" y1=\"20.5\" x2=\"16.4\" y2=\"16.4\"/></svg><input type=\"search\" placeholder=\"Buscar prato ou ingrediente (ex.: virtiniai, lasanha...)\" aria-label=\"Buscar prato\"/></div><label class=\"ds-config-field\"><span>Recheio artesanal</span><select><option>Ricota com Espinafre</option><option>Carne</option><option>Batata com Bacon</option></select></label></div>",
+      "css": ".ds-inputs-demo { display: grid; gap: 0.75rem; font-family: var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); } .ds-search-box { display: flex; align-items: center; gap: 0.6rem; background-color: var(--linen-sheet, #f6f1e6); border: 1px solid rgba(28, 25, 21, 0.28); border-radius: 5px; padding: 0.55rem 0.85rem; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-search-box:focus-within { border-color: var(--pine-field, #173127); box-shadow: 0 0 0 2px rgba(23, 49, 39, 0.15); } .ds-search-icon { color: var(--ink-secondary, #483d30); flex-shrink: 0; } .ds-search-box input { width: 100%; border: none; background: transparent; font-family: inherit; font-size: 0.96rem; color: var(--ink-charcoal, #1c1915); outline: none; } .ds-search-box input::placeholder { color: var(--ink-secondary, #483d30); opacity: 0.85; } .ds-config-field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.82rem; font-weight: 700; color: var(--ink-secondary, #483d30); } .ds-config-field select { padding: 0.52rem 0.68rem; border-radius: 4px; border: 1px solid rgba(28, 25, 21, 0.3); background-color: var(--linen-bright, #f6f1e6); color: var(--ink-charcoal, #1c1915); font-family: inherit; font-size: 0.9rem; font-weight: 400; } .ds-config-field select:focus-visible { outline: 2.5px solid var(--amber-fillet, #c9832b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Apothecary Double-Fillet Label Sheet (.label-frame)",
+      "kind": "card",
+      "refersTo": "card-label-frame",
+      "description": "Signature Dry/Bright Linen label plate framed by a 2px Honey-Amber Fillet border, inset paper-and-ink rule, and Brygada 1918 italic focal accent.",
+      "html": "<article class=\"ds-label-frame\"><div class=\"ds-feast-head\"><h3>Ceia Pronta 1 · <em>Natal &amp; Ano Novo</em></h3><div class=\"ds-feast-price\"><strong>R$ 360,00</strong><span>Serve 4 a 6 pessoas</span></div></div><p class=\"ds-feast-desc\">Lombo recheado fatiado, canelone artesanal à escolha, arroz natalino, farofa rica e salpicão de frango.</p></article>",
+      "css": ".ds-label-frame { background-color: var(--linen-bright, #f6f1e6); color: var(--ink-charcoal, #1c1915); border: 2px solid var(--amber-fillet, #c9832b); box-shadow: inset 0 0 0 5px var(--linen-bright, #f6f1e6), inset 0 0 0 6px rgba(28, 25, 21, 0.22), var(--shadow-plate, 0 14px 34px -12px rgba(9, 21, 16, 0.34)); border-radius: 6px; padding: 1.4rem; font-family: var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); } .ds-feast-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--linen-line, rgba(28, 25, 21, 0.18)); } .ds-feast-head h3 { margin: 0; font-family: var(--font-display, 'Brygada 1918', Georgia, serif); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; color: var(--pine-field, #173127); } .ds-feast-head h3 em { font-style: italic; color: var(--crimson-wax, #9e2424); } .ds-feast-price { text-align: right; line-height: 1.15; font-variant-numeric: tabular-nums lining-nums; } .ds-feast-price strong { display: block; font-size: 1.32rem; color: var(--crimson-wax, #9e2424); } .ds-feast-price span { font-size: 0.78rem; color: var(--ink-secondary, #483d30); } .ds-feast-desc { margin: 0.75rem 0 0; font-size: 0.92rem; line-height: 1.48; color: var(--ink-secondary, #483d30); }"
+    },
+    {
+      "name": "Menu Ledger Row & Full-Block Selection Inversion",
+      "kind": "custom",
+      "refersTo": "row-dish",
+      "description": "Ruled 2-column menu ledger rows demonstrating resting Dry Linen polarity, full-width odd-last-row spanning, and active Baltic Pine selection inversion.",
+      "html": "<div class=\"ds-ledger-pair\"><div class=\"ds-dish-row\"><div class=\"ds-dish-info\"><div class=\"ds-dish-title-row\"><strong class=\"ds-dish-name\">Kugelis Lituano com Bacon</strong></div><p class=\"ds-dish-desc\">Torta tradicional de batata ralada assada com bacon defumado e temperos da casa.</p></div><div class=\"ds-dish-right\"><span class=\"ds-dish-price\"><strong>R$ 74,00</strong><small>/Kg</small></span><button type=\"button\" class=\"ds-row-btn\">+ 1 Kg</button></div></div><div class=\"ds-dish-row\" data-selected=\"true\"><div class=\"ds-dish-info\"><div class=\"ds-dish-title-row\"><strong class=\"ds-dish-name\">Virtiniai de Bacalhau e Camarão</strong><span class=\"ds-new-pill\">Novidade</span><span class=\"ds-active-pill\">Na lista: 1 Kg</span></div><p class=\"ds-dish-desc\">Massa artesanal fechada à mão com bacalhau, camarão e Catupiry.</p></div><div class=\"ds-dish-right\"><span class=\"ds-dish-price\"><strong>R$ 150,00</strong><small>/Kg</small></span><button type=\"button\" class=\"ds-row-btn\">Opções</button></div></div></div>",
+      "css": ".ds-ledger-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background-color: rgba(28, 25, 21, 0.14); border: 1px solid rgba(28, 25, 21, 0.22); border-radius: 6px; overflow: hidden; font-family: var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); } .ds-dish-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.85rem; padding: 0.85rem 1.2rem; background-color: var(--linen-bright, #f6f1e6); color: var(--ink-charcoal, #1c1915); transition: background-color 200ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 200ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-dish-row:last-child:nth-child(odd) { grid-column: 1 / -1; } .ds-dish-row[data-selected='true'] { background-color: var(--pine-field, #173127); color: var(--linen-sheet, #f6f1e6); } .ds-dish-info { flex: 1 1 200px; } .ds-dish-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; } .ds-dish-name { font-size: 1.02rem; } .ds-new-pill { padding: 0.14rem 0.5rem; border-radius: 999px; background-color: var(--crimson-wax, #9e2424); color: var(--linen-sheet, #f6f1e6); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; } .ds-active-pill { padding: 0.16rem 0.58rem; border-radius: 999px; background-color: var(--amber-bright, #f2be6b); color: var(--ink-charcoal, #1c1915); font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; } .ds-dish-desc { margin: 0.24rem 0 0; font-size: 0.86rem; color: var(--ink-secondary, #483d30); line-height: 1.4; } .ds-dish-row[data-selected='true'] .ds-dish-desc { color: var(--pine-muted, #d4e2d9); } .ds-dish-right { display: flex; align-items: center; gap: 0.65rem; } .ds-dish-price { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; } .ds-dish-price strong { font-size: 1.04rem; color: var(--pine-field, #173127); } .ds-dish-row[data-selected='true'] .ds-dish-price strong { color: var(--amber-bright, #f2be6b); } .ds-dish-price small { font-size: 0.78rem; color: var(--ink-secondary, #483d30); margin-left: 0.12rem; } .ds-dish-row[data-selected='true'] .ds-dish-price small { color: var(--pine-muted, #d4e2d9); } .ds-row-btn { padding: 0.4rem 0.68rem; border-radius: 5px; border: 1px solid var(--pine-field, #173127); background-color: var(--linen-sheet, #f6f1e6); color: var(--pine-field, #173127); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-row-btn:hover { background-color: var(--pine-field, #173127); color: var(--linen-sheet, #f6f1e6); } .ds-dish-row[data-selected='true'] .ds-row-btn { background-color: var(--amber-fillet, #c9832b); border-color: var(--amber-bright, #f2be6b); color: var(--ink-charcoal, #1c1915); } .ds-row-btn:focus-visible { outline: 2.5px solid var(--amber-fillet, #c9832b); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Despensa & Rótulo da Vila Zelina",
+    "overview": "Rotisserie Quarena's visual system translates thirty-plus years of neighborhood counter craft—fresh Sunday pastas, Saturday feijoada, Di Cunto pastries, and handmade Lithuanian specialties (Virtiniai, Kugelis, Krupnikas, pickled preserves)—into the tactile authority of printed pantry ledgers and bottled honey-liqueur labels. Instead of defaulting to a generic dark bistro theme or an antiseptic white SaaS food-delivery grid, surfaces alternate whole fields of deep Baltic pine with warm dry-linen paper stock, framed by double honey-amber fillets and punctuated by crimson sealing wax.\n\nInformation density is purposefully high, honest, and intergenerational: prices per kilo (Kg), unit (Un), hundred (Ct), or holiday feast package sit in crisp tabular columns beside plainspoken ingredient lists and non-modal configuration panels. Every interaction reinforces physical counter certainty—when a customer adds a dish or Ceia Pronta to their WhatsApp Order List (Lista de Encomenda), the entire row or sheet flips its surface polarity rather than whispering with a faint checkmark.",
+    "keyCharacteristics": [
+      "Full-bleed surface alternation between Baltic Pine (#173127 / #10231b) cellar stages and Dry / Warm Linen (#f6f1e6 / #ede4d2) paper ledgers.",
+      "Apothecary double-fillet framing (.label-frame) combining a 2px Honey-Amber Fillet outer border with inset dry-linen paper and charcoal rules.",
+      "Engraved Central/Eastern European serif headings in roman and italic (Brygada 1918) paired with high-clarity functional copy and tabular numerals (Atkinson Hyperlegible).",
+      "Five-family chromatic culinary seals (festas, lituana, sabado, dicunto, balcao) rendered as enclosed 4-sided stamps.",
+      "Full-block state polarity inversion (data-selected=\"true\") across quick-order boards, holiday feast sheets, and 2-column menu ledgers.",
+      "Restrained motion anchored by a single exponential slide-over entrance (280ms cubic-bezier(0.16, 1, 0.3, 1)) for the Order Drawer."
+    ],
+    "rules": [
+      {
+        "name": "The Wax-Seal Accent Rule",
+        "body": "Crimson Wax (#9e2424) is reserved for primary order triggers, h1 em italic focal emphasis, holiday deadline stamps, and the festas seasonal seal; large structural backgrounds always belong to Baltic Pine (#173127 / #10231b) or Dry/Warm Linen (#f6f1e6 / #ede4d2).",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted-Surface Ink Rule",
+        "body": "Secondary text never uses neutral gray or reduced opacity over black: pair Tinted Umber Ink (#483d30) with linen grounds and Sage Mist (#d4e2d9) with pine grounds so hierarchy steps stay chromatically bound to their surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Five-Line Culinary Seal Rule",
+        "body": "Culinary families are identified by enclosed 4-sided .line-seal stamps—festas (#9e2424), lituana (#173127), sabado (#78480b), dicunto (#592b20), and balcao (#ede4d2 with charcoal ink)—never by single-sided vertical or top accent stripes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Engraved-Meets-Hyperlegible Rule",
+        "body": "Use Brygada 1918 (roman and true italic) strictly for h1–h4 headings, heritage fact terms (dt), and large drawer/deadline totals (≥ 1.02rem); set all dish names, descriptions, form controls, buttons, and small badges in Atkinson Hyperlegible.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Scale Rule",
+        "body": "Every price, weight increment, item counter, date stamp, and schedule row must carry tabular-nums lining-nums (.tabular) so figures align vertically in ledgers and inline steppers never shift width on click.",
+        "section": "typography"
+      },
+      {
+        "name": "The Framed-Stock Over Floating-Card Rule",
+        "body": "Separate content groups with 1px–2px borders, hairline grid gaps (1px), and tonal linen/pine shifts first; reserve --shadow-plate for top-level framed plates and shelves, never individual menu items.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Full-Block Selection Inversion Rule",
+        "body": "Whenever an item enters the Order List (data-selected=\"true\"), invert the entire row or card surface and text polarity—Dry/Bright Linen (#f6f1e6) flips to Baltic Pine (#173127) with Illuminated Amber (#f2be6b) prices, and Deep Pine quick-board rows flip to Dry Linen (#f6f1e6) with Crimson Wax (#9e2424) prices.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do alternate full-bleed section grounds between Baltic Pine (#173127 / #10231b) and Dry/Warm Linen (#f6f1e6 / #ede4d2), separating pine stages with a 2px solid #c9832b Honey-Amber Fillet border.",
+      "Do frame flagship dry-linen sheets with the double-fillet .label-frame treatment (2px solid #c9832b outer border plus 5px #f6f1e6 linen and 1px charcoal inset rings) to evoke bottled Krupnikas and counter label stock.",
+      "Do apply tabular-nums lining-nums to all BRL prices, 500 g / Kg weight steps, item counters, holiday deadlines, and operating hours.",
+      "Do invert the entire row or sheet surface (data-selected=\"true\") whenever a dish or feast package is active in the Order List, pairing surface inversion with explicit text state updates (Na lista: ...).",
+      "Do maintain a 2.5px solid #c9832b Honey-Amber focus-visible outline (3px offset) across all interactive controls on both linen and pine backgrounds."
+    ],
+    "donts": [
+      "Don't use pure white (#ffffff), neutral cool grays, or generic SaaS black-on-white surfaces; the brightest stock in this world is Dry / Bright Label Linen (#f6f1e6) and the darkest ink is Warm Charcoal (#1c1915).",
+      "Don't indicate culinary categories or active states with 1-sided left or top accent bars; use enclosed 4-sided .line-seal stamps (4px radius) or full-surface polarity inversion.",
+      "Don't use Brygada 1918 for dense dish descriptions, form selects, or small uppercase badges—keep all sub-1rem functional copy in Atkinson Hyperlegible.",
+      "Don't introduce decorative continuous animations or scroll-jacking; motion is restricted to crisp state transitions (150ms–220ms) and the single 280ms cubic-bezier(0.16, 1, 0.3, 1) Order Drawer entrance, collapsing to 0.01ms under prefers-reduced-motion: reduce."
+    ]
+  }
+}

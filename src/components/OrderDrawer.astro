@@ -1,0 +1,551 @@
+---
+import Icon from './Icon.astro';
+import { BUSINESS_INFO } from '../data/business';
+---
+
+<!-- Sticky Bottom Order Summary Bar (visible when at least 1 item is selected) -->
+<div class="sticky-order-bar" id="sticky-order-bar" hidden>
+  <div class="container sticky-bar-inner">
+    <div class="sticky-bar-summary">
+      <span class="sticky-badge tabular" data-order-count>0</span>
+      <div>
+        <strong class="sticky-title">Sua Lista de Encomenda</strong>
+        <span class="sticky-sub tabular">
+          Subtotal estimado: <strong data-order-subtotal>R$ 0,00</strong>
+        </span>
+      </div>
+    </div>
+
+    <button type="button" class="sticky-review-btn" data-open-drawer>
+      <Icon name="whatsapp" size={18} />
+      <span>Revisar e Enviar no WhatsApp</span>
+    </button>
+  </div>
+</div>
+
+<!-- Slide-over Order Drawer -->
+<div class="drawer-backdrop" id="order-drawer-backdrop" hidden></div>
+
+<aside
+  class="order-drawer"
+  id="order-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="order-drawer-title"
+  hidden
+>
+  <div class="drawer-header">
+    <div>
+      <h2 id="order-drawer-title">Sua Lista de Encomenda</h2>
+      <p class="drawer-subtitle">Confira os itens e envie direto para o WhatsApp da Quarena</p>
+    </div>
+
+    <button
+      type="button"
+      class="drawer-close-btn"
+      id="order-drawer-close"
+      aria-label="Fechar Lista de Encomenda"
+    >
+      <Icon name="close" size={20} />
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <!-- Empty Drawer State -->
+    <div id="drawer-empty-state" class="drawer-empty">
+      <Icon name="basket" size={34} class="empty-basket-icon" />
+      <h3>Sua lista ainda está vazia</h3>
+      <p>
+        Escolha pratos no cardápio, uma das Ceias Prontas de Natal e Ano Novo ou nossas especialidades lituanas para montar o pedido.
+      </p>
+      <a href="#cardapio" class="drawer-browse-btn" data-close-drawer>
+        Explorar o Cardápio
+      </a>
+    </div>
+
+    <!-- Populated Drawer Content -->
+    <div id="drawer-filled-content" hidden>
+      <div class="drawer-items-header">
+        <span>Itens selecionados</span>
+        <button type="button" id="drawer-clear-all" class="clear-all-btn">
+          <Icon name="trash" size={14} />
+          <span>Esvaziar lista</span>
+        </button>
+      </div>
+
+      <ul class="drawer-items-list" id="drawer-items-list"></ul>
+
+      <form id="whatsapp-checkout-form" class="checkout-meta-form">
+        <div class="meta-grid">
+          <label class="meta-field">
+            <span>Para quando é a encomenda?</span>
+            <select id="order-occasion" name="occasion">
+              <option value="Natal (encomendas até 23/12)">Natal (encomendas até 23/12)</option>
+              <option value="Ano Novo (encomendas até 30/12)">Ano Novo (encomendas até 30/12)</option>
+              <option value="Almoço de Domingo">Almoço de Domingo</option>
+              <option value="Sábado (Almoço / Feijoada)">Sábado (Almoço / Feijoada)</option>
+              <option value="Durante a semana">Durante a semana</option>
+            </select>
+          </label>
+
+          <label class="meta-field">
+            <span>Como prefere receber?</span>
+            <select id="order-fulfillment" name="fulfillment">
+              <option value="Retirar no balcão (Vila Zelina)">Retirar no balcão (Vila Zelina)</option>
+              <option value="Consultar disponibilidade de entrega">Consultar disponibilidade de entrega</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="meta-field">
+          <span>Seu nome (opcional)</span>
+          <input
+            type="text"
+            id="order-customer-name"
+            name="customerName"
+            placeholder="Ex.: Dona Helena"
+            maxlength="80"
+          />
+        </label>
+
+        <label class="meta-field">
+          <span>Observações ou horário aproximado (opcional)</span>
+          <textarea
+            id="order-notes"
+            name="notes"
+            rows="2"
+            placeholder="Ex.: Retirar sábado por volta das 11h30 / cortar o lombo mais fino..."
+            maxlength="300"
+          ></textarea>
+        </label>
+
+        <div class="drawer-totals-box tabular">
+          <div class="totals-row">
+            <span>Subtotal estimado</span>
+            <strong id="drawer-total-value">R$ 0,00</strong>
+          </div>
+          <p class="totals-disclaimer">
+            Valor estimado para referência. Nos itens vendidos por quilo, o valor exato é confirmado na pesagem da balança da loja.
+          </p>
+        </div>
+
+        <div class="drawer-actions">
+          <button type="submit" class="send-whatsapp-btn">
+            <Icon name="whatsapp" size={20} />
+            <span>Enviar Encomenda no WhatsApp ({BUSINESS_INFO.whatsappDisplay})</span>
+          </button>
+
+          <button type="button" id="copy-order-summary-btn" class="copy-order-btn">
+            <Icon name="copy" size={16} />
+            <span id="copy-order-summary-label">Copiar texto do pedido</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .sticky-order-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 35;
+    background-color: var(--pine-deep);
+    color: var(--linen-sheet);
+    border-top: 2px solid var(--amber-fillet);
+    box-shadow: var(--shadow-drawer);
+    padding-block: 0.65rem;
+  }
+
+  .sticky-order-bar[hidden] {
+    display: none;
+  }
+
+  .sticky-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .sticky-bar-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .sticky-badge {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: var(--amber-fillet);
+    color: var(--ink-charcoal);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sticky-title {
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.15;
+  }
+
+  .sticky-sub {
+    font-size: 0.84rem;
+    color: var(--pine-muted);
+  }
+
+  .sticky-sub strong {
+    color: var(--amber-bright);
+  }
+
+  .sticky-review-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.68rem 1.15rem;
+    border-radius: 5px;
+    border: 1px solid var(--crimson-wax);
+    background-color: var(--crimson-wax);
+    color: var(--linen-sheet);
+    font-weight: 700;
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+
+  .sticky-review-btn:hover {
+    background-color: var(--crimson-deep);
+  }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(10, 22, 17, 0.62);
+  }
+
+  .drawer-backdrop[hidden] {
+    display: none;
+  }
+
+  /* One authored motion moment: exponential ease-out sheet entrance */
+  .order-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    width: min(500px, 100vw);
+    background-color: var(--linen-sheet);
+    color: var(--ink-charcoal);
+    border: 2px solid var(--amber-fillet);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -18px 0 42px -12px rgba(9, 21, 16, 0.45);
+    animation: drawerSlideIn 280ms var(--ease-out-expo);
+  }
+
+  .order-drawer[hidden] {
+    display: none;
+  }
+
+  @keyframes drawerSlideIn {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .drawer-header {
+    background-color: var(--pine-field);
+    color: var(--linen-sheet);
+    padding: 1.15rem 1.35rem;
+    border-bottom: 2px solid var(--amber-fillet);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .drawer-header h2 {
+    font-size: 1.4rem;
+    color: var(--linen-sheet);
+  }
+
+  .drawer-subtitle {
+    margin-top: 0.2rem;
+    font-size: 0.84rem;
+    color: var(--pine-muted);
+  }
+
+  .drawer-close-btn {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 5px;
+    border: 1px solid rgba(246, 241, 230, 0.3);
+    background-color: var(--pine-deep);
+    color: var(--linen-sheet);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem 1.35rem 2rem;
+  }
+
+  .drawer-empty {
+    padding: 2.5rem 1rem;
+    text-align: center;
+  }
+
+  .empty-basket-icon {
+    color: var(--pine-field);
+    margin-bottom: 0.6rem;
+  }
+
+  .drawer-empty h3 {
+    font-size: 1.3rem;
+    color: var(--pine-field);
+  }
+
+  .drawer-empty p {
+    margin: 0.55rem auto 1.25rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .drawer-browse-btn {
+    display: inline-block;
+    padding: 0.7rem 1.25rem;
+    border-radius: 5px;
+    background-color: var(--pine-field);
+    color: var(--linen-sheet);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .drawer-items-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--linen-line);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  .clear-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 4px;
+    border: 1px solid rgba(158, 36, 36, 0.3);
+    background-color: transparent;
+    color: var(--crimson-wax);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .drawer-items-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  :global(.drawer-line-item) {
+    padding-block: 0.85rem;
+    border-bottom: 1px solid rgba(28, 25, 21, 0.14);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  :global(.drawer-line-title) {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--ink-charcoal);
+  }
+
+  :global(.drawer-line-meta) {
+    display: block;
+    margin-top: 0.18rem;
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+  }
+
+  :global(.drawer-line-controls) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+  }
+
+  :global(.drawer-line-subtotal) {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--pine-field);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :global(.drawer-stepper) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: var(--linen-warm);
+    padding: 0.18rem;
+    border-radius: 4px;
+    border: 1px solid rgba(28, 25, 21, 0.2);
+  }
+
+  :global(.drawer-step-btn) {
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 3px;
+    border: 1px solid rgba(28, 25, 21, 0.2);
+    background-color: var(--linen-bright);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  :global(.drawer-step-qty) {
+    min-width: 3.4rem;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .checkout-meta-form {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .meta-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  .meta-field input,
+  .meta-field select,
+  .meta-field textarea {
+    padding: 0.55rem 0.7rem;
+    border-radius: 4px;
+    border: 1px solid rgba(28, 25, 21, 0.3);
+    background-color: var(--linen-bright);
+    color: var(--ink-charcoal);
+    font-size: 0.92rem;
+    font-weight: 400;
+  }
+
+  .drawer-totals-box {
+    margin-top: 0.35rem;
+    padding: 0.95rem 1rem;
+    border-radius: 6px;
+    background-color: var(--linen-warm);
+    border: 1.5px solid var(--amber-fillet);
+  }
+
+  .totals-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 1.02rem;
+  }
+
+  .totals-row strong {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    color: var(--pine-field);
+  }
+
+  .totals-disclaimer {
+    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+    line-height: 1.38;
+  }
+
+  .drawer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .send-whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.9rem 1rem;
+    border-radius: 5px;
+    border: 1px solid var(--crimson-wax);
+    background-color: var(--crimson-wax);
+    color: var(--linen-sheet);
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  .send-whatsapp-btn:hover {
+    background-color: var(--crimson-deep);
+  }
+
+  .copy-order-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.62rem 1rem;
+    border-radius: 5px;
+    border: 1px solid rgba(23, 49, 39, 0.3);
+    background-color: var(--linen-bright);
+    color: var(--pine-field);
+    font-weight: 700;
+    font-size: 0.86rem;
+  }
+
+  @media (max-width: 580px) {
+    .sticky-bar-inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.55rem;
+    }
+
+    .sticky-review-btn {
+      justify-content: center;
+    }
+
+    .meta-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

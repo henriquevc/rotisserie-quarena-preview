@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Rotisserie Quarena</title><g transform="translate(-17.79 -13.27) scale(1.139)">
+  <title id="title">Rotisserie Quarena</title>
+  <g id="symbol">
+    <path fill="#111111"
+      d="M 45.7 196 A 108 108 0 1 1 210.3 196 L 199.5 187 A 94 94 0 1 0 56.5 187 Z"/>
+    <path fill="#111111"
+      d="M 72 78 A 16 16 0 0 1 90 54 A 20 20 0 0 1 126 54 A 16 16 0 0 1 142 78 L 139 88 H 75 Z"/>
+    <rect x="75" y="84" width="64" height="8" rx="4" fill="#111111"/>
+    <path fill="#111111" fill-rule="evenodd"
+      d="M 78 98 H 134 C 138 106 140 112 140 118 L 164 128 L 140 138
+         L 124 138 C 118 154 118 172 128 188
+         H 68 C 62 162 66 130 78 98 Z
+         M 116 112 A 6 6 0 1 0 116.01 112 Z"/>
+    <path fill="#111111"
+      d="M 124 136 L 140 138 A 12 12 0 0 1 122 150 Z"/>
+    <circle cx="164" cy="144" r="7.5" fill="#111111"/>
+    <path fill="#111111"
+      d="M 132 182 A 32 28 0 0 1 196 182 Z"/>
+    <rect x="126" y="188" width="76" height="8" rx="4" fill="#111111"/>
+    <rect x="44" y="206" width="168" height="24" rx="12" fill="#111111"/>
+  </g>
+</g></svg>
